@@ -3,7 +3,7 @@ export type QrType = "URL" | "Text" | "WhatsApp" | "Email" | "Phone" | "SMS" | "
 export type QrField = { key: string; label: string; def: string; kind?: "area" | "select" | "check"; options?: string[]; ph?: string };
 export const QR_FIELDS: Record<QrType, QrField[]> = {
   URL: [{ key: "url", label: "Web address", def: "https://example.com", ph: "https://example.com" }],
-  Text: [{ key: "text", label: "Text", def: "Hello from ToolHub", kind: "area" }],
+  Text: [{ key: "text", label: "Text", def: "Hello from Online Toolbox", kind: "area" }],
   WhatsApp: [{ key: "num", label: "Phone number with country code", def: "919876543210", ph: "919876543210" }, { key: "msg", label: "Message (optional)", def: "Hi!", kind: "area" }],
   Email: [{ key: "to", label: "Email address", def: "hello@example.com" }, { key: "subject", label: "Subject (optional)", def: "Hello" }, { key: "body", label: "Message (optional)", def: "", kind: "area" }],
   Phone: [{ key: "num", label: "Phone number", def: "+919876543210" }],
