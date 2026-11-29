@@ -8,7 +8,7 @@ export const generateStaticParams = () => tools.map((t) => ({ category: t.catego
 export function generateMetadata({ params }: P): Metadata {
   const t = getTool(params.category, params.slug);
   if (!t) return {};
-  return { title: t.name, description: t.description, openGraph: { title: `${t.name} | ToolHub`, description: t.description, type: "website" } };
+  return { title: t.name, description: t.description, openGraph: { title: `${t.name} | Online Toolbox`, description: t.description, type: "website" } };
 }
 export default function Page({ params }: P) {
   if (!getTool(params.category, params.slug)) notFound();
