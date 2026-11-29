@@ -1,4 +1,4 @@
-# ToolHub
+# Online Toolbox
 
 99 free browser-based tools (Next.js, Tailwind). All six phases are built: converters, calculators, text, image, dev and media tools.
 
