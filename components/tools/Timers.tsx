@@ -26,7 +26,7 @@ export function Countdown() {
   const show = state === "idle" ? hms.map((x) => String(Math.max(0, Math.floor(Number(x)) || 0)).padStart(2, "0")).join(":") : fmtHMS(Math.ceil(left / 1000));
   return (
     <div className="mx-auto max-w-xl space-y-5 text-center">
-      <p role="timer" aria-live="off" className={`font-mono text-6xl font-bold tabular-nums sm:text-7xl ${state === "done" ? "text-red-600 dark:text-red-400" : ""}`}>{show}</p>
+      <p role="timer" aria-live="off" className={`font-mono text-4xl font-bold tabular-nums min-[380px]:text-5xl sm:text-7xl ${state === "done" ? "text-red-600 dark:text-red-400" : ""}`}>{show}</p>
       {state !== "idle" && <div className="h-2 rounded bg-zinc-200 dark:bg-zinc-800"><div className="h-2 rounded bg-indigo-600 transition-[width]" style={{ width: `${total ? 100 - (left / total) * 100 : 0}%` }} /></div>}
       {state === "done" && <p role="alert" className="text-xl font-semibold">Time&apos;s up!</p>}
       {state === "idle" && <>
@@ -61,7 +61,7 @@ export function Stopwatch() {
   const csv = () => saveBlob(new Blob(["Lap,Lap time,Split time\n" + rows.map((r) => `${r.n},${fmtStopwatch(r.lap, 3)},${fmtStopwatch(r.split, 3)}`).join("\n")], { type: "text/csv" }), "laps.csv");
   return (
     <div className="mx-auto max-w-xl space-y-5 text-center">
-      <p role="timer" aria-live="off" className="font-mono text-6xl font-bold tabular-nums sm:text-7xl">{fmtStopwatch(elapsed)}</p>
+      <p role="timer" aria-live="off" className="font-mono text-4xl font-bold tabular-nums min-[380px]:text-5xl sm:text-7xl">{fmtStopwatch(elapsed)}</p>
       <div className="flex justify-center gap-2">
         <button className="btn btn-primary" onClick={toggle}>{running ? <><Pause className="h-4 w-4" />Stop</> : <><Play className="h-4 w-4" />{base ? "Resume" : "Start"}</>}</button>
         <button className="btn" disabled={!running} onClick={lap}><Flag className="h-4 w-4" />Lap</button>
