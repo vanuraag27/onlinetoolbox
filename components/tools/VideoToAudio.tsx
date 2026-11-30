@@ -5,7 +5,6 @@ import { encodeWav } from "@/lib/wav";
 import { baseName, fmtBytes, saveBlob } from "@/lib/image";
 import { fmtHMS } from "@/lib/util";
 
-const MAX = 300 * 1048576;
 export default function VideoToAudio() {
   const [file, setFile] = useState<File | null>(null), [mono, setMono] = useState(false), [busy, setBusy] = useState(false), [err, setErr] = useState(""), [over, setOver] = useState(false);
   const [res, setRes] = useState<{ url: string; blob: Blob; secs: number; rate: number; ch: number } | null>(null), ref = useRef<HTMLInputElement>(null), buf = useRef<AudioBuffer | null>(null);
@@ -14,7 +13,8 @@ export default function VideoToAudio() {
   const pick = async (f: File | undefined) => {
     if (!f) return; setErr(""); setRes(null); buf.current = null;
     if (!/^(video|audio)\//.test(f.type) && !/\.(mp4|m4v|mov|webm|mkv|mp3|m4a|wav|ogg)$/i.test(f.name)) { setErr("Please choose a video or audio file, such as MP4, WebM or MOV."); return; }
-    if (f.size > MAX) { setErr(`That file is ${fmtBytes(f.size)}. Decoding needs several times a file's size in memory, so the limit here is 300 MB.`); return; }
+    const max = (/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 100 : 300) * 1048576;
+    if (f.size > max) { setErr(`That file is ${fmtBytes(f.size)}. Decoding needs several times a file's size in memory, so the limit on this device is ${max / 1048576} MB.`); return; }
     setFile(f); setBusy(true);
     try { const ctx = new AudioContext(), b = await ctx.decodeAudioData(await f.arrayBuffer()); ctx.close(); buf.current = b; build(b, mono); }
     catch { setErr("This browser could not read the audio in that file. It may have no audio track or use an unsupported format. MP4, WebM and MOV usually work."); }
