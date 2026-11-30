@@ -29,8 +29,8 @@ export default function ColorScheme() {
       <ul className="grid gap-2 sm:grid-cols-5">{colors.map((c, i) => (
         <li key={i} className="flex h-40 flex-col justify-between rounded-xl p-3" style={{ background: c, color: textOn(c) }}>
           <div className="flex justify-between">
-            <button aria-label={locked[i] ? "Unlock color" : "Lock color"} aria-pressed={locked[i]} onClick={() => setLocked(locked.map((l, j) => (j === i ? !l : l)))}>{locked[i] ? <Lock className="h-4 w-4" /> : <Unlock className="h-4 w-4" />}</button>
-            <button aria-label={`Copy ${c}`} onClick={() => copy(c, `${c} copied`)}><Copy className="h-4 w-4" /></button>
+            <button className="-m-2 p-2" aria-label={locked[i] ? "Unlock color" : "Lock color"} aria-pressed={locked[i]} onClick={() => setLocked(locked.map((l, j) => (j === i ? !l : l)))}>{locked[i] ? <Lock className="h-4 w-4" /> : <Unlock className="h-4 w-4" />}</button>
+            <button className="-m-2 p-2" aria-label={`Copy ${c}`} onClick={() => copy(c, `${c} copied`)}><Copy className="h-4 w-4" /></button>
           </div>
           <span className="font-mono text-sm font-semibold">{c}</span>
         </li>))}</ul>
