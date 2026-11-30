@@ -32,7 +32,7 @@ export function Translator() {
   );
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
         {sel(src, setSrc, "Translate from", true)}
         <button className="btn" aria-label="Swap languages" disabled={src === "auto"} onClick={() => { setSrc(tgt); setTgt(src); setText(out || text); setOut(""); }}><ArrowLeftRight className="h-4 w-4" /></button>
         {sel(tgt, setTgt, "Translate to")}
