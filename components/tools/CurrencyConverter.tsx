@@ -35,7 +35,7 @@ export default function CurrencyConverter() {
       {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{error}</p>}
       <datalist id="codes">{codes.map((c) => <option key={c} value={c} />)}</datalist>
       <input className="field" type="number" aria-label="Amount" value={amount} onChange={(e) => setAmount(e.target.value)} />
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
         {code(from, setFrom, "From currency (type to search)", "from")}
         <button className="btn" aria-label="Swap currencies" onClick={() => { setFrom(to); setTo(from); }}><ArrowLeftRight className="h-4 w-4" /></button>
         {code(to, setTo, "To currency (type to search)", "to")}
