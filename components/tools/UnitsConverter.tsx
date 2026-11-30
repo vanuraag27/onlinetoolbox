@@ -24,7 +24,7 @@ export default function UnitsConverter() {
     <div className="max-w-2xl space-y-4">
       <div className="flex flex-wrap gap-2">{Object.keys(UNITS).map((c) => <button key={c} className={`btn ${c === cat ? "btn-primary" : ""}`} onClick={() => pick(c)}>{c}</button>)}</div>
       <input className="field" type="number" aria-label="Value" value={val} onChange={(e) => setVal(e.target.value)} />
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
         {sel(from, setFrom, "From unit")}
         <button className="btn" aria-label="Swap units" onClick={() => { setFrom(to); setTo(from); }}><ArrowLeftRight className="h-4 w-4" /></button>
         {sel(to, setTo, "To unit")}
