@@ -69,10 +69,10 @@ export default function PhotoEditor() {
         {err && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{err}</p>}
         <p className="text-xs text-zinc-500">Large images are reduced to {MAX}px on the longest side for editing.</p>
       </div>
-      <div className="relative inline-block max-w-full self-start">
-        <canvas ref={view} aria-label="Image being edited" className={`max-h-[70vh] max-w-full rounded-lg border border-zinc-300 dark:border-zinc-700 ${tool === "draw" ? "cursor-crosshair touch-none" : ""}`} onPointerDown={down} onPointerMove={move} onPointerUp={() => (last.current = null)} onPointerCancel={() => (last.current = null)} />
+      <div className="sticky top-0 z-10 -mx-4 self-start bg-zinc-50 px-4 py-2 dark:bg-zinc-950 lg:static lg:mx-0 lg:bg-transparent lg:p-0 lg:dark:bg-transparent"><div className="relative inline-block max-w-full">
+        <canvas ref={view} aria-label="Image being edited" className={`max-h-[34vh] max-w-full rounded-lg lg:max-h-[70vh] border border-zinc-300 dark:border-zinc-700 ${tool === "draw" ? "cursor-crosshair touch-none" : ""}`} onPointerDown={down} onPointerMove={move} onPointerUp={() => (last.current = null)} onPointerCancel={() => (last.current = null)} />
         {tool === "crop" && <div className="pointer-events-none absolute border-2 border-dashed border-indigo-500" style={{ left: `${crop.l}%`, top: `${crop.t}%`, right: `${crop.r}%`, bottom: `${crop.b}%` }} />}
-      </div>
+      </div></div>
     </div>
   );
 }
