@@ -48,7 +48,7 @@ export default function ResumeBuilder() {
           <span className="text-sm text-zinc-600 dark:text-zinc-400">{blocks.length ? `${pdf.pages} page${pdf.pages > 1 ? "s" : ""}. Draft saved in this browser.` : "Fill in your details to see the preview."}</span>
         </div>
         {pdf.replaced > 0 && <p role="alert" className="rounded-lg bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-300">{pdf.replaced} character{pdf.replaced > 1 ? "s" : ""} outside the Latin set (such as Hindi or emoji) will show as “?” in the PDF.</p>}
-        <div aria-label="Resume preview" className="max-w-[595px] rounded-lg bg-white p-12 text-zinc-900 shadow-lg ring-1 ring-zinc-200 dark:ring-zinc-700" style={{ minHeight: 400 }}>
+        <div aria-label="Resume preview" className="max-w-[595px] rounded-lg bg-white p-5 text-zinc-900 sm:p-12 shadow-lg ring-1 ring-zinc-200 dark:ring-zinc-700" style={{ minHeight: 400 }}>
           {blocks.map((b, i) => b.rule ? <hr key={i} style={{ borderColor: b.color ?? "#d1d5db", marginTop: b.before ?? 4 }} /> :
             <p key={i} style={{ fontSize: (b.size ?? 10) * 1.1, fontWeight: b.bold ? 700 : 400, color: b.color ?? "#111827", marginTop: b.before ?? 0, paddingLeft: b.indent ?? 0, textAlign: b.center ? "center" : "left", lineHeight: 1.3, whiteSpace: "pre-wrap" }}>{b.text}</p>)}
         </div>
