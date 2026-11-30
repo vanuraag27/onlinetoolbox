@@ -26,7 +26,7 @@ export default function Providers({ children }: { children: ReactNode }) {
   return (
     <AppCtx.Provider value={{ dark: theme === "dark", toggleTheme: () => setTheme((t) => (t === "dark" ? "light" : "dark")), favorites, toggleFavorite, recents, addRecent, toast: setMsg }}>
       {children}
-      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-6 flex justify-center">
+      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-6 flex justify-center px-4 pb-[env(safe-area-inset-bottom)]">
         {msg && <div className="rounded-lg bg-zinc-900 px-4 py-2 text-sm text-white shadow-lg dark:bg-zinc-100 dark:text-zinc-900">{msg}</div>}
       </div>
     </AppCtx.Provider>
