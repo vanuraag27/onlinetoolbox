@@ -23,7 +23,7 @@ function Node({ k, v, path, depth, t, epoch, all, onCopy }: { k: string; v: Json
   return (
     <li className="py-0.5">
       <div className="flex items-center gap-1">
-        <button aria-label={shown ? "Collapse" : "Expand"} aria-expanded={shown} onClick={() => setOpen(!open)} className="text-zinc-500">{shown ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}</button>
+        <button aria-label={shown ? "Collapse" : "Expand"} aria-expanded={shown} onClick={() => setOpen(!open)} className="-m-2 p-2 text-zinc-500">{shown ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}</button>
         {label}<span className="text-zinc-500">{arr ? `[${kids(v).length}]` : `{${kids(v).length}}`}</span>
       </div>
       {shown && <ul className="ml-2 border-l border-zinc-200 pl-3 dark:border-zinc-800">
