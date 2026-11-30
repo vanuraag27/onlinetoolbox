@@ -4,8 +4,9 @@ import { Download, Eraser, FileText, Undo2 } from "lucide-react";
 import { canvasBlob, saveBlob } from "@/lib/image";
 
 type P = { x: number; y: number }; type S = { color: string; size: number; pts: P[] };
-const W = 900, H = 300;
 export default function Signature() {
+  const [[W, H], setDim] = useState<[number, number]>([900, 300]);
+  useEffect(() => { if (window.innerWidth < 640) setDim([600, 400]); }, []);
   const cv = useRef<HTMLCanvasElement>(null), strokes = useRef<S[]>([]), cur = useRef<S | null>(null);
   const [color, setColor] = useState("#111827"), [size, setSize] = useState(3), [count, setCount] = useState(0);
   const draw = useCallback(() => {
@@ -17,7 +18,7 @@ export default function Signature() {
       for (let i = 1; i < p.length - 1; i++) x.quadraticCurveTo(p[i].x, p[i].y, (p[i].x + p[i + 1].x) / 2, (p[i].y + p[i + 1].y) / 2);
       x.lineTo(p[p.length - 1].x, p[p.length - 1].y); x.stroke();
     }
-  }, []);
+  }, [W, H]);
   useEffect(draw, [draw]);
   const pt = (e: React.PointerEvent): P => { const r = cv.current!.getBoundingClientRect(); return { x: ((e.clientX - r.left) * W) / r.width, y: ((e.clientY - r.top) * H) / r.height }; };
   const sync = () => { draw(); setCount(strokes.current.length); };
