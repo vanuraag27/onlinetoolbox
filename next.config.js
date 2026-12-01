@@ -5,4 +5,5 @@ module.exports = {
   images: { unoptimized: true },
   basePath: base,
   assetPrefix: base,
+  env: { NEXT_PUBLIC_BASE_PATH: base }, // lets the service worker register under a sub-folder
 };
