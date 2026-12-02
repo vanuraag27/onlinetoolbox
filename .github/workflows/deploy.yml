@@ -18,6 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Detect the site address
+        id: pages
+        uses: actions/configure-pages@v5
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -26,9 +29,9 @@ jobs:
       - run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
       - run: npm run build
         env:
-          # Empty for a custom domain such as onlinetoolbox.in. To serve from https://<user>.github.io/<repo>/
-          # instead, add a repository variable named BASE_PATH with the value /<repo> (Settings > Secrets and variables > Actions > Variables).
-          BASE_PATH: ${{ vars.BASE_PATH }}
+          # Detected automatically: "" when a custom domain (onlinetoolbox.in) is saved in Settings > Pages,
+          # otherwise /<repo-name> for https://<user>.github.io/<repo>/. A repository variable BASE_PATH can override it.
+          BASE_PATH: ${{ vars.BASE_PATH || steps.pages.outputs.base_path }}
       - name: Stamp the service worker with this build
         run: sed -i "s/__BUILD_ID__/${GITHUB_SHA::8}/" out/sw.js
       - uses: actions/upload-pages-artifact@v3
