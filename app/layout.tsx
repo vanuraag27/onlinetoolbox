@@ -5,9 +5,10 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PwaRegister from "@/components/PwaRegister";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { tools } from "@/lib/toolsConfig";
 
 export const metadata: Metadata = {
-  title: { default: "Online Toolbox: 99 free online tools", template: "%s | Online Toolbox" },
+  title: { default: `Online Toolbox: ${tools.length} free online tools`, template: "%s | Online Toolbox" },
   description: "Free converters, calculators, text, image and developer tools that run in your browser.",
   metadataBase: new URL(SITE_URL), applicationName: SITE_NAME, alternates: { canonical: "./" },
   openGraph: { siteName: SITE_NAME, type: "website" }, appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
