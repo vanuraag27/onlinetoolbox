@@ -1,6 +1,6 @@
 # Online Toolbox
 
-99 free browser-based tools (Next.js, Tailwind) at https://onlinetoolbox.in. All six phases are built: converters, calculators, text, image, dev and media tools. The site is an installable PWA that works offline after the first visit.
+101 free browser-based tools (Next.js, Tailwind) at https://onlinetoolbox.in. All six phases are built: converters, calculators, text, image, dev and media tools. The site is an installable PWA that works offline after the first visit.
 
 ## Run locally
     npm install
@@ -20,7 +20,7 @@
 The workflow detects the right base path by itself: the site is built for the root while `onlinetoolbox.in` is saved under Settings > Pages > Custom domain, and for `https://<user>.github.io/<repo>/` otherwise. After you add or remove the custom domain, run the workflow again.
 
 ## Structure
-- lib/toolsConfig.ts: registry of all 99 tools (search, routing, sitemap and offline caching read from it)
+- lib/toolsConfig.ts: registry of every tool (search, routing, sitemap and offline caching read from it)
 - lib/site.ts: site URL, name and contact email (used by the privacy page)
 - components/tools/index.tsx: maps each tool id to its component
 - public/sw.js: service worker (offline support); app/manifest.ts: install manifest
