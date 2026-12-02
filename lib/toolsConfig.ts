@@ -1,4 +1,4 @@
-// Single source of truth for all 99 tools: search, routing, nav and metadata read from here.
+// Single source of truth for every tool: search, routing, nav and metadata read from here.
 export type Category = { slug: string; name: string; phase: number };
 export type Tool = { id: string; name: string; slug: string; category: string; description: string; phase: number };
 
@@ -122,6 +122,8 @@ const raw: Record<string, [string, string][]> = {
     ["Toss Coin Game", "Flip a coin and track results."],
     ["Bank IFSC Code Checker", "Look up bank branch details by IFSC."],
     ["Country Code Finder", "Find country codes, dial codes and currencies."],
+    ["Dictaphone", "Record voice memos, keep them on your device and bookmark key moments."],
+    ["Teleprompter", "Scroll your script at your own speed while you speak."],
   ],
 };
 
