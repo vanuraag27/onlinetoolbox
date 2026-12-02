@@ -43,7 +43,7 @@ export default function Privacy() {
 
       <H>Information saved in your browser</H>
       <p>To make the site convenient we save a small amount of information in your browser&apos;s local storage. It never leaves your device and we cannot see it:</p>
-      <ul><li>Your light or dark theme, favorite tools and recently used tools.</li><li>Drafts you type in the Text Editor, Word Pad and Resume Builder.</li><li>Your recent short links and cached exchange rates.</li><li>Copies of the site&apos;s pages and files, so the app can load offline.</li></ul>
+      <ul><li>Your light or dark theme, favorite tools and recently used tools.</li><li>Drafts you type in the Text Editor, Word Pad, Resume Builder and Teleprompter.</li><li>Voice recordings you save in the Dictaphone, kept in your browser&apos;s storage and never uploaded.</li><li>Your recent short links and cached exchange rates.</li><li>Copies of the site&apos;s pages and files, so the app can load offline.</li></ul>
       <p>You can remove all of this by clearing the site data in your browser settings.</p>
 
       <H>Cookies, analytics and advertising</H>
