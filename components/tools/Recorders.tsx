@@ -9,7 +9,7 @@ const extOf = (t: string) => (t.includes("mp4") ? "mp4" : t.includes("ogg") ? "o
 const Err = ({ m }: { m: string }) => (m ? <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{m}</p> : null);
 type St = "idle" | "recording" | "paused" | "done";
 
-function useRecorder(kind: "video" | "audio") {
+export function useRecorder(kind: "video" | "audio") {
   const [state, setState] = useState<St>("idle"), [secs, setSecs] = useState(0), [out, setOut] = useState<{ url: string; blob: Blob } | null>(null), [err, setErr] = useState("");
   const rec = useRef<MediaRecorder | null>(null), chunks = useRef<Blob[]>([]), media = useRef<MediaStream[]>([]), ctx = useRef<AudioContext | null>(null), tm = useRef<ReturnType<typeof setInterval> | null>(null), st = useRef<St>("idle");
   const set = (s: St) => { st.current = s; setState(s); };
