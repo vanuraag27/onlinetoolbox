@@ -36,7 +36,7 @@ export default function Home() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">99 free tools that run in your browser</h1>
+      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{tools.length} free tools that run in your browser</h1>
       <p className="mt-2 max-w-xl text-zinc-600 dark:text-zinc-400">Convert, calculate, edit and test. Your files and text stay on your device.</p>
       <div className="relative mt-6 max-w-xl">
         <Search className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-zinc-400" />
