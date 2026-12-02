@@ -17,7 +17,7 @@
 4. Settings > Pages > Custom domain: enter `onlinetoolbox.in`, Save, wait for the DNS check, then tick **Enforce HTTPS**.
 5. Each push to `main` rebuilds and publishes the site (.github/workflows/deploy.yml).
 
-To serve from `https://<user>.github.io/<repo>/` instead, add a repository variable `BASE_PATH` with the value `/<repo>`.
+The workflow detects the right base path by itself: the site is built for the root while `onlinetoolbox.in` is saved under Settings > Pages > Custom domain, and for `https://<user>.github.io/<repo>/` otherwise. After you add or remove the custom domain, run the workflow again.
 
 ## Structure
 - lib/toolsConfig.ts: registry of all 99 tools (search, routing, sitemap and offline caching read from it)
