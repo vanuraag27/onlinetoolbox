@@ -35,6 +35,8 @@ import VideoToAudio from "./VideoToAudio";
 import SpeedTest from "./SpeedTest";
 import { QrGenerator, QrDecoder } from "./QrTools";
 import { UrlShortener, Ifsc } from "./WebServices";
+import Dictaphone from "./Dictaphone";
+import Teleprompter from "./Teleprompter";
 // Map tool id -> component. Later phases add entries; tools missing from the map show a "not built yet" notice.
 export const toolComponents: Record<string, ComponentType> = {
   "converters:units-converter": UnitsConverter,
@@ -136,4 +138,6 @@ export const toolComponents: Record<string, ComponentType> = {
   "media:qr-code-decoder": QrDecoder,
   "media:url-shortener": UrlShortener,
   "media:bank-ifsc-code-checker": Ifsc,
+  "media:dictaphone": Dictaphone,
+  "media:teleprompter": Teleprompter,
 };
