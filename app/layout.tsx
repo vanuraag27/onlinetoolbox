@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: { default: `Online Toolbox: ${tools.length} free online tools`, template: "%s | Online Toolbox" },
   description: "Free converters, calculators, text, image and developer tools that run in your browser.",
   metadataBase: new URL(SITE_URL), applicationName: SITE_NAME, alternates: { canonical: "./" },
-  openGraph: { siteName: SITE_NAME, type: "website" }, appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
+  openGraph: { siteName: SITE_NAME, type: "website" }, twitter: { card: "summary_large_image" }, appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: [{ media: "(prefers-color-scheme: light)", color: "#fafafa" }, { media: "(prefers-color-scheme: dark)", color: "#09090b" }] };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
