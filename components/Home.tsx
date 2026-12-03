@@ -56,7 +56,8 @@ export default function Home() {
           </div>
         </section>
       )}
-      <section className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <h2 className="mt-8 text-sm font-semibold text-zinc-600 dark:text-zinc-400">{q.trim() ? `Search results (${results.length})` : cat === "all" ? "All tools" : categories.find((c) => c.slug === cat)?.name}</h2>
+      <section className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {results.map((t) => <Card key={t.id} t={t} />)}
       </section>
       {results.length === 0 && <p className="mt-8 text-zinc-600 dark:text-zinc-400">No tools match “{q}”. Try a shorter word or pick “All”.</p>}
