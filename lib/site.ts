@@ -1,0 +1,22 @@
+export const SITE_URL = "https://onlinetoolbox.in";
+export const SITE_NAME = "Online Toolbox";
+// Shown on the privacy page. Create this mailbox (or change the address) before you publish.
+export const CONTACT_EMAIL = "contact@onlinetoolbox.in";
+export const PRIVACY_UPDATED = "December 1, 2026";
+export const SITE_PUBLISHED = "2026-11-29";
+// Official profiles for this brand (used in structured data). Add your social media pages here.
+export const SAME_AS: string[] = ["https://github.com/vanuraag27/onlinetoolbox"];
+// A meta description of about 140 to 160 characters, built from the tool's own one-line description.
+export function metaDescription(name: string, d: string, count: number): string {
+  const parts = [d, `Free ${name} that runs in your browser.`, "No sign-up needed, and your files and text stay on your device.", `Part of Online Toolbox, ${count} free online tools.`];
+  let s = parts[0]; for (const p of parts.slice(1)) { if (s.length >= 140) break; s += " " + p; }
+  if (s.length <= 160) return s;
+  const cut = s.slice(0, 157); return cut.slice(0, cut.lastIndexOf(" ")) + "…";
+}
+
+// ---- Advertising (Google AdSense) ----
+// After AdSense approves the site, paste your publisher ID here. It looks like ca-pub-1234567890123456.
+// While this is empty the site shows no ads, loads no ad code and the privacy page says so.
+export const ADSENSE_CLIENT = "ca-pub-2598903974952281";
+// Ad unit numbers from AdSense (Ads > By ad unit). An empty value means no ad is shown in that place.
+export const AD_SLOTS = { home: "", tool: "" };
