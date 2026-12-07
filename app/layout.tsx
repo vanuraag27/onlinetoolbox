@@ -4,7 +4,6 @@ import Providers from "@/components/Providers";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PwaRegister from "@/components/PwaRegister";
-import Script from "next/script";
 import { ADSENSE_CLIENT, SAME_AS, SITE_NAME, SITE_PUBLISHED, SITE_URL } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { tools } from "@/lib/toolsConfig";
@@ -27,9 +26,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Plain tag in the head: AdSense checks the page source for it, and it rejects the extra attributes that next/script adds. */}
+        {ADSENSE_CLIENT && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`} crossOrigin="anonymous" />}
         <script dangerouslySetInnerHTML={{ __html: `try{if(JSON.parse(localStorage.getItem("th:theme"))==="dark")document.documentElement.classList.add("dark")}catch(e){}` }} />
       </head>
-      <body><Providers><Header />{children}<Footer /><PwaRegister /><JsonLd data={SCHEMA} />{ADSENSE_CLIENT && <Script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`} crossOrigin="anonymous" strategy="afterInteractive" />}</Providers></body>
+      <body><Providers><Header />{children}<Footer /><PwaRegister /><JsonLd data={SCHEMA} /></Providers></body>
     </html>
   );
 }
