@@ -1,0 +1,40 @@
+// Text for the six category pages.
+export type CategoryInfo = { heading: string; description: string; intro: string[]; uses: string[] };
+export const CATEGORY_INFO: Record<string, CategoryInfo> = {
+  converters: {
+    heading: "Converters: units, currency, colors, text and number bases",
+    description: "Free online converters for units, currency, colors, text case, Roman numerals, timestamps and number bases. Fast, private and no sign-up needed.",
+    intro: ["A converter takes a value in one form and shows it in another. Whether you are checking a recipe, planning a trip, choosing a color for a design or debugging code, a reliable conversion saves time and avoids costly mistakes.", "This category covers everyday measurements (length, area, weight, speed, power and digital storage), exchange rates for world currencies, colors in HEX, RGB and HSL, text case styles, Roman numerals, Unix timestamps, and the number-base and character-code conversions used by students and programmers: binary, octal, decimal, hexadecimal and ASCII.", "Where a conversion has an exact definition, such as 2.54 centimetres to an inch, the tools use it. Almost every converter runs in your browser, so what you type stays on your device. The currency converter is the exception, because it has to fetch current exchange rates."],
+    uses: ["Convert recipe, travel and shopping measurements between metric and imperial units.", "Work out what a price is in another currency.", "Turn a HEX color into RGB or HSL for a style sheet.", "Change a list of words to camelCase, snake_case or Title Case.", "Learn how computers store text and numbers, using binary, hexadecimal and ASCII."],
+  },
+  calculators: {
+    heading: "Calculators for loans, tax, business and everyday math",
+    description: "Free online calculators for loans, EMI, GST, mortgage, margin, CAGR, dividends, age, time and more. Clear results and worked examples, no sign-up.",
+    intro: ["Money and time decisions are easier when you can see the numbers. These calculators cover loans and EMIs, home loans, GST and sales tax, profit margin, investment growth, dividends, equity and business valuation, as well as age, time and reading time.", "Each calculator shows its result together with the working behind it, such as a repayment schedule or a year-by-year table, and each tool page explains the formula with a worked example. The GST calculator supports the rates in force in India and a custom rate for any other.", "The results are for planning and information only. They are not financial, tax or legal advice, and real figures can differ because of fees, rate changes and rounding, so check important decisions with a qualified professional or your lender."],
+    uses: ["Compare loan terms by the total interest you would pay.", "Add GST to a price or take it out of a bill.", "Check the margin and markup on a product.", "Estimate how an investment grows over time.", "Find your exact age on any date, or add up durations."],
+  },
+  text: {
+    heading: "Text tools for writing, editing, translating and speaking",
+    description: "Free online text tools: word counter, case converter, sorter, slug maker, translator, text to speech, speech to text and legal page generators.",
+    intro: ["Good writing is often a matter of small jobs: counting words, fixing capitalization, removing duplicate lines, sorting a list or turning a title into a web address. This category collects the tools for those jobs in one place.", "You can write and format notes in the editors, count words and characters against a limit, clean up copied text, create placeholder or random text, translate between more than 60 languages, turn text into a PDF, read text aloud, or dictate it by voice. There are also form-based generators for a website disclaimer, terms and conditions and a privacy policy, which give you a starting draft to have reviewed.", "Text tools run in your browser, so your writing is not uploaded. The translator and speech-to-text tools use outside services, and each tool page says exactly what is sent."],
+    uses: ["Check an essay or post against a word or character limit.", "Clean up text copied from a PDF or email.", "Sort, filter or de-duplicate a list.", "Translate a short message or read a script aloud.", "Draft the legal pages for a new website."],
+  },
+  image: {
+    heading: "Image and design tools: compress, resize, convert and create",
+    description: "Free online image tools: compress, resize, convert and edit photos, read text from images, and make charts, business cards, resumes and signatures.",
+    intro: ["Images are often too big for an email, a form or a web page, or in the wrong format. These tools let you compress, resize and convert pictures, edit photos with filters, crop and text, and read the text out of a scanned image.", "You can also create things: charts from your own numbers, color palettes, business cards, a resume as a PDF and a transparent digital signature. Each tool explains its options, such as when to choose JPEG, PNG or WebP.", "Images are processed on your own device, so photos and documents are not uploaded. The screenshot tool, which has to load a web page for you, is the one exception, and it says so."],
+    uses: ["Shrink a photo to meet an upload size limit.", "Convert between JPG, PNG and WebP.", "Extract text from a photo of a page.", "Crop, rotate and add text to a picture.", "Build a simple resume or business card."],
+  },
+  dev: {
+    heading: "Developer tools: data converters, code formatters and web checks",
+    description: "Free developer tools: JSON, CSV and XML converters, code beautifiers and minifiers, SEO audit, DNS and domain lookups, test data and passwords.",
+    intro: ["Developers and site owners spend a lot of time on small chores: reading JSON, converting between data formats, formatting or shrinking code, checking a page's SEO or looking up DNS records. These tools handle those chores without installing anything.", "The data tools convert between JSON, CSV, XML and OPML and show JSON as a tree. The beautifiers and minifiers tidy or shrink HTML, CSS and JavaScript. The web tools preview a site at different screen sizes, audit a page, find nameservers, look up an IP address or a domain's age. There is also a placeholder image maker, test data generators and a strong password generator.", "Data and code you paste are processed in your browser. Lookup tools contact public services such as DNS resolvers, and each tool page lists them."],
+    uses: ["Format a messy API response to read it.", "Convert a spreadsheet export to JSON, or JSON to CSV.", "Shrink CSS and JavaScript before you publish.", "Check a page's title, description and headings.", "Create fake names and addresses for testing a form."],
+  },
+  media: {
+    heading: "Recorders, timers and everyday utilities",
+    description: "Free online recorders, timers and utilities: screen and voice recorder, dictaphone, teleprompter, QR codes, speed test, stopwatch and more.",
+    intro: ["This category brings together tools that use your device's microphone, camera, screen or clock, plus handy utilities. You can record your screen or your voice, keep voice memos with bookmarks in the Dictaphone, and read a script from the Teleprompter while you speak to camera.", "There are also QR code tools that create and read codes, a URL shortener, an internet speed test, a system monitor and system information, a countdown timer and a stopwatch, a bank IFSC code finder and a directory of country and dialing codes.", "Recordings and scripts stay in your browser and are not uploaded. The tools that need an outside service, such as the speed test and URL shortener, say so on their pages. Recording tools ask for your permission first."],
+    uses: ["Record a tutorial of your screen, with or without sound.", "Keep voice notes on your phone with bookmarks.", "Make a QR code for a link, a Wi-Fi network or a WhatsApp chat.", "Test your microphone or internet speed before an important call.", "Time a workout, a study session or an exam."],
+  },
+};

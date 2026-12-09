@@ -1,0 +1,25 @@
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { getTool, tools } from "@/lib/toolsConfig";
+import { AD_SLOTS, metaDescription, SITE_PUBLISHED, SITE_URL } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import ToolGuide from "@/components/ToolGuide";
+import AdSlot from "@/components/AdSlot";
+
+const BUILT = new Date().toISOString();
+import ToolWorkspace from "@/components/ToolWorkspace";
+
+type P = { params: { category: string; slug: string } };
+export const generateStaticParams = () => tools.map((t) => ({ category: t.category, slug: t.slug }));
+export function generateMetadata({ params }: P): Metadata {
+  const t = getTool(params.category, params.slug);
+  if (!t) return {};
+  const description = metaDescription(t.name, t.description, tools.length);
+  return { title: t.name, description, openGraph: { title: `${t.name} | Online Toolbox`, description, type: "website", siteName: "Online Toolbox" } };
+}
+export default function Page({ params }: P) {
+  if (!getTool(params.category, params.slug)) notFound();
+  const t = getTool(params.category, params.slug)!;
+  const schema = { "@context": "https://schema.org", "@type": "WebApplication", name: t.name, description: t.description, url: `${SITE_URL}/tools/${t.category}/${t.slug}/`, applicationCategory: "UtilitiesApplication", operatingSystem: "Any (runs in a web browser)", browserRequirements: "Requires JavaScript", isAccessibleForFree: true, inLanguage: "en", datePublished: SITE_PUBLISHED, dateModified: BUILT, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, isPartOf: { "@id": `${SITE_URL}/#website` } };
+  return <><JsonLd data={schema} /><ToolWorkspace category={params.category} slug={params.slug} /><AdSlot slot={AD_SLOTS.tool} /><ToolGuide tool={t} /></>;
+}
