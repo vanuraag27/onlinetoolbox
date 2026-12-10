@@ -1,0 +1,135 @@
+# Online Toolbox
+
+> Free online tools that run in your browser: 101 converters, calculators, text, image, developer and media tools. No sign-up is needed, and files and text stay on the user's device.
+
+## Key pages
+- [Home](https://onlinetoolbox.in/): Search and browse every tool
+- [About](https://onlinetoolbox.in/about/): What the site is and its principles
+- [Contact](https://onlinetoolbox.in/contact/): Report a problem or suggest a tool
+- [Privacy Policy](https://onlinetoolbox.in/privacy/): How data is handled
+
+## Converters
+- [All Converters](https://onlinetoolbox.in/tools/converters/): Overview of this category
+- [Units Converter](https://onlinetoolbox.in/tools/converters/units-converter/): Convert length, area, weight, speed, power and bytes.
+- [Currency Converter](https://onlinetoolbox.in/tools/converters/currency-converter/): Convert between world currencies with live rates.
+- [Color Converter](https://onlinetoolbox.in/tools/converters/color-converter/): Convert HEX, RGB and HSL with a color picker.
+- [Case Converter](https://onlinetoolbox.in/tools/converters/case-converter/): Change text to upper, lower, title, camel, snake and more.
+- [Number to Roman Converter](https://onlinetoolbox.in/tools/converters/number-to-roman-converter/): Convert numbers to Roman numerals and back.
+- [Unix Timestamp Converter](https://onlinetoolbox.in/tools/converters/unix-timestamp-converter/): Convert Unix time to dates and back.
+- [Text ⇄ Binary](https://onlinetoolbox.in/tools/converters/text-to-binary/): Convert text to 8-bit binary and back.
+- [Text ⇄ ASCII](https://onlinetoolbox.in/tools/converters/text-to-ascii/): Convert text to ASCII codes and back.
+- [Text ⇄ Decimal](https://onlinetoolbox.in/tools/converters/text-to-decimal/): Convert text to decimal bytes and back.
+- [ASCII ⇄ Binary](https://onlinetoolbox.in/tools/converters/ascii-to-binary/): Convert ASCII codes to binary and back.
+- [HEX ⇄ Binary](https://onlinetoolbox.in/tools/converters/hex-to-binary/): Convert hexadecimal and binary numbers.
+- [HEX ⇄ Decimal](https://onlinetoolbox.in/tools/converters/hex-to-decimal/): Convert hexadecimal and decimal numbers.
+- [Decimal ⇄ Binary](https://onlinetoolbox.in/tools/converters/decimal-to-binary/): Convert decimal and binary numbers.
+- [Octal ⇄ Binary](https://onlinetoolbox.in/tools/converters/octal-to-binary/): Convert octal and binary numbers.
+- [Octal ⇄ Decimal](https://onlinetoolbox.in/tools/converters/octal-to-decimal/): Convert octal and decimal numbers.
+
+## Calculators
+- [All Calculators](https://onlinetoolbox.in/tools/calculators/): Overview of this category
+- [Calculator](https://onlinetoolbox.in/tools/calculators/calculator/): Basic and scientific calculator with history.
+- [Loan Calculator](https://onlinetoolbox.in/tools/calculators/loan-calculator/): Work out EMI, total interest and the repayment schedule.
+- [Mortgage Calculator](https://onlinetoolbox.in/tools/calculators/mortgage-calculator/): Estimate monthly mortgage payments with tax and insurance.
+- [GST Calculator](https://onlinetoolbox.in/tools/calculators/gst-calculator/): Add or remove GST with CGST and SGST split.
+- [Sales Tax Calculator](https://onlinetoolbox.in/tools/calculators/sales-tax-calculator/): Find the price before and after sales tax.
+- [Margin Calculator](https://onlinetoolbox.in/tools/calculators/margin-calculator/): Calculate profit, margin and markup.
+- [PayPal Fee Calculator](https://onlinetoolbox.in/tools/calculators/paypal-fee-calculator/): See the fees on a PayPal payment.
+- [CAGR Calculator](https://onlinetoolbox.in/tools/calculators/cagr-calculator/): Compute compound annual growth rate.
+- [Dividend Calculator](https://onlinetoolbox.in/tools/calculators/dividend-calculator/): Project dividend income with optional reinvestment.
+- [Equity Calculator](https://onlinetoolbox.in/tools/calculators/equity-calculator/): Model ownership and dilution after an investment.
+- [Discounted Cash Flow Calculator](https://onlinetoolbox.in/tools/calculators/discounted-cash-flow-calculator/): Estimate NPV, intrinsic value and IRR.
+- [AdSense Revenue Calculator](https://onlinetoolbox.in/tools/calculators/adsense-revenue-calculator/): Estimate earnings from pageviews, CTR and CPC.
+- [Age Calculator](https://onlinetoolbox.in/tools/calculators/age-calculator/): Find your exact age and next birthday.
+- [Time Calculator](https://onlinetoolbox.in/tools/calculators/time-calculator/): Add, subtract and compare durations.
+- [Reading Time Calculator](https://onlinetoolbox.in/tools/calculators/reading-time-calculator/): Estimate reading and speaking time for a text.
+- [Bitwise Calculator](https://onlinetoolbox.in/tools/calculators/bitwise-calculator/): Run AND, OR and XOR on binary numbers.
+
+## Text tools
+- [All Text tools](https://onlinetoolbox.in/tools/text/): Overview of this category
+- [Text Editor](https://onlinetoolbox.in/tools/text/text-editor/): Write plain text with auto-save and .txt download.
+- [Word Pad](https://onlinetoolbox.in/tools/text/word-pad/): Rich text editor with fonts and colors.
+- [Word & Character Counter](https://onlinetoolbox.in/tools/text/word-and-character-counter/): Count words, characters, sentences and paragraphs.
+- [Duplicate Word Checker](https://onlinetoolbox.in/tools/text/duplicate-word-checker/): Find and remove repeated words.
+- [Reverse Text Generator](https://onlinetoolbox.in/tools/text/reverse-text-generator/): Reverse text, words or word order.
+- [Sort Text Lines](https://onlinetoolbox.in/tools/text/sort-text-lines/): Sort lines alphabetically, by length or randomly.
+- [Remove Lines Containing](https://onlinetoolbox.in/tools/text/remove-lines-containing/): Delete or keep lines that match a word or pattern.
+- [Break Line Removal](https://onlinetoolbox.in/tools/text/break-line-removal/): Remove line breaks and join text.
+- [Text to Slug](https://onlinetoolbox.in/tools/text/text-to-slug/): Turn titles into URL-safe slugs.
+- [Lorem Text Generator](https://onlinetoolbox.in/tools/text/lorem-text-generator/): Generate Lorem Ipsum paragraphs, sentences or words.
+- [Random Word Generator](https://onlinetoolbox.in/tools/text/random-word-generator/): Generate random English words.
+- [Fancy Font Generator](https://onlinetoolbox.in/tools/text/fancy-font-generator/): Turn text into decorative Unicode styles.
+- [Text to ASCII Art](https://onlinetoolbox.in/tools/text/text-to-ascii-art/): Render text as banner ASCII art.
+- [Language Translator](https://onlinetoolbox.in/tools/text/language-translator/): Translate text between 50+ languages.
+- [Text to PDF](https://onlinetoolbox.in/tools/text/text-to-pdf/): Turn text into a downloadable PDF.
+- [Text to Speech](https://onlinetoolbox.in/tools/text/text-to-speech/): Read text aloud with your choice of voice.
+- [Speech to Text](https://onlinetoolbox.in/tools/text/speech-to-text/): Dictate and get a live transcript.
+- [Disclaimer Generator](https://onlinetoolbox.in/tools/text/disclaimer-generator/): Create a website disclaimer from a short form.
+- [Terms & Conditions Generator](https://onlinetoolbox.in/tools/text/terms-and-conditions-generator/): Create terms and conditions from a short form.
+- [Privacy Policy Generator](https://onlinetoolbox.in/tools/text/privacy-policy-generator/): Create a privacy policy from a short form.
+
+## Image & design
+- [All Image & design](https://onlinetoolbox.in/tools/image/): Overview of this category
+- [Image Compressor](https://onlinetoolbox.in/tools/image/image-compressor/): Shrink image file size in your browser.
+- [Image Resizer / Enlarger](https://onlinetoolbox.in/tools/image/image-resizer-enlarger/): Resize by pixels or percentage.
+- [Image Format Converter](https://onlinetoolbox.in/tools/image/image-format-converter/): Convert between JPG, PNG and WebP.
+- [Image to Text (OCR)](https://onlinetoolbox.in/tools/image/image-to-text-ocr/): Extract text from an image.
+- [Online Photo Editor](https://onlinetoolbox.in/tools/image/online-photo-editor/): Apply filters, crop, rotate and add text.
+- [URL to Image](https://onlinetoolbox.in/tools/image/url-to-image/): Capture a screenshot of a web page.
+- [YouTube Thumbnail Downloader](https://onlinetoolbox.in/tools/image/youtube-thumbnail-downloader/): Download thumbnails from a YouTube link.
+- [Color Scheme Generator](https://onlinetoolbox.in/tools/image/color-scheme-generator/): Build matching five-color palettes.
+- [Chart Maker](https://onlinetoolbox.in/tools/image/chart-maker/): Make line, pie and doughnut charts.
+- [Business Card Maker](https://onlinetoolbox.in/tools/image/business-card-maker/): Design and download a business card.
+- [Resume Builder](https://onlinetoolbox.in/tools/image/resume-builder/): Build a resume and download it as PDF.
+- [Digital Signature Tool](https://onlinetoolbox.in/tools/image/digital-signature-tool/): Draw a signature and save it as PNG.
+
+## Dev tools
+- [All Dev tools](https://onlinetoolbox.in/tools/dev/): Overview of this category
+- [JSON Viewer](https://onlinetoolbox.in/tools/dev/json-viewer/): Explore JSON as a collapsible tree.
+- [JSON ⇄ Text](https://onlinetoolbox.in/tools/dev/json-to-text/): Convert JSON to readable text and back.
+- [JSON → CSV](https://onlinetoolbox.in/tools/dev/json-to-csv/): Flatten JSON into CSV.
+- [CSV → JSON](https://onlinetoolbox.in/tools/dev/csv-to-json/): Turn CSV into JSON.
+- [XML ⇄ JSON](https://onlinetoolbox.in/tools/dev/xml-to-json/): Convert between XML and JSON.
+- [OPML → JSON](https://onlinetoolbox.in/tools/dev/opml-to-json/): Convert OPML outlines to JSON.
+- [HTML Beautifier](https://onlinetoolbox.in/tools/dev/html-beautifier/): Format messy HTML.
+- [CSS Beautifier](https://onlinetoolbox.in/tools/dev/css-beautifier/): Format compressed CSS.
+- [JavaScript Beautifier](https://onlinetoolbox.in/tools/dev/javascript-beautifier/): Format minified JavaScript.
+- [HTML Minifier](https://onlinetoolbox.in/tools/dev/html-minifier/): Shrink HTML size.
+- [CSS Minifier](https://onlinetoolbox.in/tools/dev/css-minifier/): Shrink CSS size.
+- [JavaScript Minifier](https://onlinetoolbox.in/tools/dev/javascript-minifier/): Shrink JavaScript size.
+- [Responsive Website Tester](https://onlinetoolbox.in/tools/dev/responsive-website-tester/): Preview a site at desktop, tablet and phone sizes.
+- [SEO Audit Tool](https://onlinetoolbox.in/tools/dev/seo-audit-tool/): Check a page's title, meta tags and headings.
+- [Nameserver Lookup](https://onlinetoolbox.in/tools/dev/nameserver-lookup/): Find a domain's nameservers.
+- [IP / Domain IP Lookup](https://onlinetoolbox.in/tools/dev/ip-domain-ip-lookup/): Look up your IP or a domain's IP.
+- [Domain Age Checker](https://onlinetoolbox.in/tools/dev/domain-age-checker/): Find when a domain was registered.
+- [Dummy Placeholder Generator](https://onlinetoolbox.in/tools/dev/dummy-placeholder-generator/): Make placeholder images of any size.
+- [Fake / Unique Name Generator](https://onlinetoolbox.in/tools/dev/fake-unique-name-generator/): Generate random names, usernames and emails.
+- [Fake Address Generator](https://onlinetoolbox.in/tools/dev/fake-address-generator/): Generate sample addresses for testing.
+- [Strong Password Generator](https://onlinetoolbox.in/tools/dev/strong-password-generator/): Create secure random passwords.
+
+## Media & utilities
+- [All Media & utilities](https://onlinetoolbox.in/tools/media/): Overview of this category
+- [Screen Recorder](https://onlinetoolbox.in/tools/media/screen-recorder/): Record your screen with optional audio.
+- [Audio Recorder](https://onlinetoolbox.in/tools/media/audio-recorder/): Record audio from your microphone.
+- [Microphone Test](https://onlinetoolbox.in/tools/media/microphone-test/): Check that your microphone works.
+- [Video to Audio Converter](https://onlinetoolbox.in/tools/media/video-to-audio-converter/): Extract audio from a video file.
+- [SpeedTest Checker](https://onlinetoolbox.in/tools/media/speedtest-checker/): Measure ping, download and upload speed.
+- [System Monitor](https://onlinetoolbox.in/tools/media/system-monitor/): Watch memory, CPU, battery, network and FPS.
+- [System Information Tool](https://onlinetoolbox.in/tools/media/system-information-tool/): See your browser, OS and screen details.
+- [Countdown Timer](https://onlinetoolbox.in/tools/media/countdown-timer/): Count down with presets and an alarm.
+- [Stopwatch](https://onlinetoolbox.in/tools/media/stopwatch/): Time with laps and CSV export.
+- [QR Code Generator](https://onlinetoolbox.in/tools/media/qr-code-generator/): Make QR codes for links, WhatsApp, text and email.
+- [QR Code Decoder](https://onlinetoolbox.in/tools/media/qr-code-decoder/): Read QR codes from an image or webcam.
+- [URL Shortener](https://onlinetoolbox.in/tools/media/url-shortener/): Shorten long links.
+- [Toss Coin Game](https://onlinetoolbox.in/tools/media/toss-coin-game/): Flip a coin and track results.
+- [Bank IFSC Code Checker](https://onlinetoolbox.in/tools/media/bank-ifsc-code-checker/): Look up bank branch details by IFSC.
+- [Country Code Finder](https://onlinetoolbox.in/tools/media/country-code-finder/): Find country codes, dial codes and currencies.
+- [Dictaphone](https://onlinetoolbox.in/tools/media/dictaphone/): Record voice memos, keep them on your device and bookmark key moments.
+- [Teleprompter](https://onlinetoolbox.in/tools/media/teleprompter/): Scroll your script at your own speed while you speak.
+
+## Guides
+- [All guides](https://onlinetoolbox.in/guides/): Practical articles that go with the tools
+- [How to Calculate GST in India: Formulas and Worked Examples](https://onlinetoolbox.in/guides/how-to-calculate-gst-with-examples/): Learn how to add and remove GST, split it into CGST, SGST and IGST, and use India's current 5%, 18% and 40% rates, with simple worked examples.
+- [How EMI Is Calculated: Formula, Example and Savings Tips](https://onlinetoolbox.in/guides/how-emi-is-calculated/): Understand the EMI formula with a worked example, see how the interest rate changes the cost of a loan, and learn five ways to pay less interest.
+- [JPG vs PNG vs WebP: Which Image Format Should You Use?](https://onlinetoolbox.in/guides/jpg-vs-png-vs-webp/): JPG, PNG or WebP? Learn what each image format does best, when to use it, and how to convert and shrink images for websites, forms and email.
+- [How to Reduce Image Size to 50 KB or 100 KB for Online Forms](https://onlinetoolbox.in/guides/reduce-image-size-to-50kb-or-100kb/): Need a photo under 50 KB or 100 KB for an online form? Follow these steps to reduce image size to a target in KB without ruining quality.
