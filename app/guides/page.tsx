@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ARTICLES } from "@/lib/articles";
 
-export const metadata: Metadata = { title: "Guides", description: "Practical guides on GST, EMI, image formats and more, written to go with the free tools on Online Toolbox. Clear steps and worked examples." };
+export const metadata: Metadata = { title: "Guides", description: "Practical guides on internet speed, IP and domain lookups, image formats, QR codes, CSV to JSON, passwords, GST, EMI and more, written to go with the free tools on Online Toolbox." };
 const fmt = (d: string) => new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 export default function Guides() {
