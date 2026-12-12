@@ -17,7 +17,7 @@ const SCHEMA = { "@context": "https://schema.org", "@graph": [
 export const metadata: Metadata = {
   title: { default: `Online Toolbox: ${tools.length} free online tools`, template: "%s | Online Toolbox" },
   description: DESCRIPTION,
-  ...(ADSENSE_CLIENT ? { other: { "google-adsense-account": ADSENSE_CLIENT } } : {}),
+  other: { "mobile-web-app-capable": "yes", ...(ADSENSE_CLIENT ? { "google-adsense-account": ADSENSE_CLIENT } : {}) },
   metadataBase: new URL(SITE_URL), applicationName: SITE_NAME, alternates: { canonical: "./" },
   openGraph: { siteName: SITE_NAME, type: "website" }, twitter: { card: "summary_large_image" }, appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
 };
