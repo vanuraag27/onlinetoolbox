@@ -8,6 +8,7 @@ type R = { ping?: number; jitter?: number; down?: number; up?: number };
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const rnd = () => Math.random().toString(36).slice(2);
 
+const r2 = (n: number) => Math.round(n * 100) / 100; // same digits on the server and in every browser
 export default function SpeedTest() {
   const [phase, setPhase] = useState<"idle" | "ping" | "down" | "up" | "done">("idle"), [live, setLive] = useState(0), [r, setR] = useState<R>({}), [err, setErr] = useState("");
   const ctl = useRef<AbortController | null>(null), xhrs = useRef<XMLHttpRequest[]>([]);
@@ -33,8 +34,8 @@ export default function SpeedTest() {
       xhrs.current = []; if (sig.aborted) throw new DOMException("Aborted", "AbortError"); setR((x) => ({ ...x, up })); setLive(0); setPhase("done");
     } catch (e) { stopAll(); setPhase("idle"); setLive(0); if (!sig.aborted) setErr("The speed test could not reach its test servers. Check your connection, turn off any VPN or ad blocker for this page, and try again."); }
   };
-  const ang = -120 + 240 * gaugeRatio(live), tick = (v: number) => { const a = ((-120 + 240 * gaugeRatio(v)) * Math.PI) / 180; return [100 + 78 * Math.sin(a), 105 - 78 * Math.cos(a)]; };
-  const arc = (a0: number, a1: number, r: number) => { const p = (a: number) => [100 + r * Math.sin((a * Math.PI) / 180), 105 - r * Math.cos((a * Math.PI) / 180)]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M${x0} ${y0} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1}`; };
+  const ang = -120 + 240 * gaugeRatio(live), tick = (v: number) => { const a = ((-120 + 240 * gaugeRatio(v)) * Math.PI) / 180; return [r2(100 + 78 * Math.sin(a)), r2(105 - 78 * Math.cos(a))]; };
+  const arc = (a0: number, a1: number, r: number) => { const p = (a: number) => [r2(100 + r * Math.sin((a * Math.PI) / 180)), r2(105 - r * Math.cos((a * Math.PI) / 180))]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M${x0} ${y0} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1}`; };
   const label = { idle: "Ready", ping: "Testing latency…", down: "Testing download…", up: "Testing upload…", done: "Finished" }[phase], busy = phase !== "idle" && phase !== "done";
   return (
     <div className="mx-auto max-w-xl space-y-5 text-center">
