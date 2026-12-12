@@ -13,6 +13,7 @@ export default function ToolGuide({ tool }: { tool: Tool }) {
       <div className="max-w-3xl leading-relaxed [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_p]:mt-3">
         <h2>About {tool.name}</h2>
         <p>{about}</p>
+        <p className="!mt-2 text-sm text-zinc-600 dark:text-zinc-400"><strong>Price:</strong> free, no account needed. <strong>Runs in:</strong> your web browser (JavaScript required). <strong>Part of:</strong> {tools.length} free tools in {categories.length} categories.</p>
         <h2>How to use it</h2>
         <ol className="mt-3 list-decimal space-y-1 pl-6">{steps.map((s) => <li key={s}>{s}</li>)}</ol>
         {more.map((s) => (
