@@ -6,6 +6,7 @@ import { categories, tools, fuzzyScore, Tool } from "@/lib/toolsConfig";
 import { useApp } from "./Providers";
 import AdSlot from "./AdSlot";
 import { AD_SLOTS } from "@/lib/site";
+import { ARTICLES } from "@/lib/articles";
 
 const href = (t: Tool) => `/tools/${t.category}/${t.slug}`;
 
@@ -40,6 +41,7 @@ export default function Home() {
     <div className="mx-auto max-w-6xl px-4 py-10">
       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{tools.length} free tools that run in your browser</h1>
       <p className="mt-2 max-w-xl text-zinc-600 dark:text-zinc-400">Convert, calculate, edit and test. Your files and text stay on your device.</p>
+      <p className="mt-1 max-w-xl text-sm text-zinc-600 dark:text-zinc-400">{tools.length} tools in {categories.length} categories. Free to use, with no account or sign-up. {ARTICLES.length} step-by-step guides.</p>
       <div className="relative mt-6 max-w-xl">
         <Search className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-zinc-400" />
         <input className="field pl-9" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search tools, e.g. “json csv” or “qr”" aria-label="Search tools" />
@@ -63,6 +65,19 @@ export default function Home() {
         {results.map((t) => <Card key={t.id} t={t} />)}
       </section>
       {results.length === 0 && <p className="mt-8 text-zinc-600 dark:text-zinc-400">No tools match “{q}”. Try a shorter word or pick “All”.</p>}
+      <section className="mt-12">
+        <h2 className="text-sm font-semibold text-zinc-600 dark:text-zinc-400">Browse by category</h2>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {categories.map((c) => <li key={c.slug}><Link href={`/tools/${c.slug}/`} className="btn">{c.name} ({tools.filter((t) => t.category === c.slug).length})</Link></li>)}
+        </ul>
+      </section>
+      <section className="mt-12">
+        <h2 className="text-sm font-semibold text-zinc-600 dark:text-zinc-400">Popular guides</h2>
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          {ARTICLES.map((a) => <li key={a.slug}><Link href={`/guides/${a.slug}/`} className="block rounded-lg border border-zinc-200 bg-white p-3 text-sm hover:border-indigo-400 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-indigo-500">{a.title}</Link></li>)}
+        </ul>
+        <p className="mt-3 text-sm"><Link href="/guides/" className="underline">See all guides</Link></p>
+      </section>
       <AdSlot slot={AD_SLOTS.home} />
     </div>
   );
