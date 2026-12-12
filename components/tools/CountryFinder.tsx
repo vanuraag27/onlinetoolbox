@@ -1,12 +1,12 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Copy, Download } from "lucide-react";
-import { countries } from "@/lib/countries";
+import { countries, type Country } from "@/lib/countries";
 import { useApp } from "../Providers";
 import { saveBlob } from "@/lib/image";
 
 export default function CountryFinder() {
-  const [q, setQ] = useState(""); const all = useMemo(() => countries(), []); const { toast } = useApp();
+  const [q, setQ] = useState(""); const [all, setAll] = useState<Country[]>([]); useEffect(() => setAll(countries()), []); const { toast } = useApp();
   const t = q.trim().toLowerCase().replace(/^\+/, ""), list = t ? all.filter((c) => [c.name, c.a2, c.a3, c.dial, c.cur, c.curName, c.capital].some((x) => x.toLowerCase().includes(t))) : all;
   const copy = async (s: string) => { await navigator.clipboard.writeText(s).catch(() => {}); toast(`${s} copied`); };
   const csv = () => saveBlob(new Blob(["Country,Alpha-2,Alpha-3,Dialing code,Currency,Capital\n" + list.map((c) => [c.name, c.a2, c.a3, "+" + c.dial, c.cur, c.capital].map((x) => `"${x.replace(/"/g, '""')}"`).join(",")).join("\n")], { type: "text/csv" }), "countries.csv");
