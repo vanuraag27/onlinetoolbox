@@ -5,6 +5,7 @@ import { Share2, Star } from "lucide-react";
 import { categories, getTool } from "@/lib/toolsConfig";
 import { toolComponents } from "./tools";
 import { useApp } from "./Providers";
+import ToolBoundary from "./ToolBoundary";
 
 export default function ToolWorkspace({ category, slug }: { category: string; slug: string }) {
   const tool = getTool(category, slug)!;
@@ -35,7 +36,7 @@ export default function ToolWorkspace({ category, slug }: { category: string; sl
         </div>
       </div>
       <div className="mt-6">
-        {Tool ? <Tool /> : (
+        {Tool ? <ToolBoundary name={tool.name}><Tool /></ToolBoundary> : (
           <div className="rounded-xl border border-dashed border-zinc-300 p-8 text-center dark:border-zinc-700">
             <p className="font-medium">This tool is not built yet.</p>
             <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{cat.name} arrive in Phase {cat.phase}.</p>
