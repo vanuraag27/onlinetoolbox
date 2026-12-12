@@ -4,11 +4,11 @@ export const SITE_NAME = "Online Toolbox";
 export const CONTACT_EMAIL = "contact@onlinetoolbox.in";
 // Optional identity facts shown on the About page when filled in (leave empty to hide). Real, checkable details help people and AI assistants trust the site.
 export const OPERATOR = ""; // e.g. "Run by Your Name, an independent developer"
-export const LOCATION = ""; // e.g. "Patna, Bihar, India"
+export const LOCATION = ""; // e.g. "India"
 export const PRIVACY_UPDATED = "December 1, 2026";
 export const SITE_PUBLISHED = "2026-11-29";
 // Official profiles for this brand (used in structured data). Add your social media pages here.
-export const SAME_AS: string[] = ["https://github.com/vanuraag27/onlinetoolbox"];
+export const SAME_AS: string[] = ["https://onlinetoolbox.in"];
 // A meta description of about 140 to 160 characters, built from the tool's own one-line description.
 export function metaDescription(name: string, d: string, count: number): string {
   const parts = [d, `Free ${name} that runs in your browser.`, "No sign-up needed, and your files and text stay on your device.", `Part of Online Toolbox, ${count} free online tools.`];
