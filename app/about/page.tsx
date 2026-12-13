@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { categories, tools } from "@/lib/toolsConfig";
-import { SITE_NAME, SITE_URL, CONTACT_EMAIL, SITE_PUBLISHED, OPERATOR, LOCATION, SAME_AS } from "@/lib/site";
+import { SITE_NAME, SITE_URL, CONTACT_EMAIL, SITE_PUBLISHED, OPERATOR, LOCATION, REPO_URL } from "@/lib/site";
 import { ARTICLES } from "@/lib/articles";
 
 const launched = new Date(SITE_PUBLISHED).toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -25,7 +25,7 @@ export default function About() {
         {OPERATOR && <li><strong>Run by:</strong> {OPERATOR}</li>}
         {LOCATION && <li><strong>Based in:</strong> {LOCATION}</li>}
         <li><strong>Contact:</strong> <a href={`mailto:${CONTACT_EMAIL}`} className="underline">{CONTACT_EMAIL}</a></li>
-        {SAME_AS.length > 0 && <li><strong>Source code:</strong> <a href={SAME_AS[0]} className="underline" rel="noopener">{SAME_AS[0].replace("https://", "")}</a></li>}
+        {REPO_URL && <li><strong>Source code:</strong> <a href={REPO_URL} className="underline" rel="noopener">{REPO_URL.replace("https://", "")}</a></li>}
       </ul>
 
       <h2>Why it exists</h2>
