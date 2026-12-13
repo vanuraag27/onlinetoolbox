@@ -6,7 +6,7 @@ export const CONTACT_EMAIL = "contact@onlinetoolbox.in";
 export const OPERATOR = ""; // e.g. "Run by Your Name, an independent developer"
 export const LOCATION = ""; // e.g. "India"
 // Public source-code link shown on the About page (leave empty to hide it).
-export const REPO_URL = "https://github.com/vanuraag27/onlinetoolbox";
+export const REPO_URL: string = "";
 export const PRIVACY_UPDATED = "December 1, 2026";
 export const SITE_PUBLISHED = "2026-11-29";
 // Official profiles for this brand (used in structured data). Add your social media pages here.
