@@ -38,7 +38,7 @@ export default function Home() {
   const recentTools = recents.map((id) => tools.find((t) => t.id === id)).filter(Boolean) as Tool[];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
+    <main className="mx-auto max-w-6xl px-4 py-10">
       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{tools.length} free tools that run in your browser</h1>
       <p className="mt-2 max-w-xl text-zinc-600 dark:text-zinc-400">Convert, calculate, edit and test. Your files and text stay on your device.</p>
       <p className="mt-1 max-w-xl text-sm text-zinc-600 dark:text-zinc-400">{tools.length} tools in {categories.length} categories. Free to use, with no account or sign-up. {ARTICLES.length} step-by-step guides.</p>
@@ -79,6 +79,6 @@ export default function Home() {
         <p className="mt-3 text-sm"><Link href="/guides/" className="underline">See all guides</Link></p>
       </section>
       <AdSlot slot={AD_SLOTS.home} />
-    </div>
+    </main>
   );
 }
