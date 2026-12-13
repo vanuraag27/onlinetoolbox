@@ -1,143 +1,112 @@
+import dynamic from "next/dynamic";
 import { ComponentType } from "react";
-import CaseConverter from "./CaseConverter";
-import ColorConverter from "./ColorConverter";
-import UnitsConverter from "./UnitsConverter";
-import CurrencyConverter from "./CurrencyConverter";
-import UnixTimestamp from "./UnixTimestamp";
-import * as P from "./Pairs";
-import * as F from "./Finance";
-import * as M from "./Misc";
-import Scientific from "./Scientific";
-import * as T from "./TextTools";
-import * as G from "./Generators";
-import { TextEditor, WordPad } from "./Editors";
-import { Translator, TextToPdf } from "./TranslatorPdf";
-import { TextToSpeech, SpeechToText } from "./Speech";
-import * as I from "./ImageTools";
-import PhotoEditor from "./PhotoEditor";
-import Signature from "./Signature";
-import ColorScheme from "./ColorScheme";
-import * as I2 from "./ImageTools2";
-import ChartMaker from "./ChartMaker";
-import BusinessCard from "./BusinessCard";
-import ResumeBuilder from "./ResumeBuilder";
-import JsonViewer from "./JsonViewer";
-import * as D from "./DevTools";
-import * as N from "./NetTools";
-import * as G2 from "./DevGen";
-import SeoAudit from "./SeoAudit";
-import ResponsiveTester from "./ResponsiveTester";
-import { Countdown, Stopwatch, TossCoin } from "./Timers";
-import { SystemInfo, SystemMonitor, MicTest } from "./SystemTools";
-import CountryFinder from "./CountryFinder";
-import { ScreenRecorder, AudioRecorder } from "./Recorders";
-import VideoToAudio from "./VideoToAudio";
-import SpeedTest from "./SpeedTest";
-import { QrGenerator, QrDecoder } from "./QrTools";
-import { UrlShortener, Ifsc } from "./WebServices";
-import Dictaphone from "./Dictaphone";
-import Teleprompter from "./Teleprompter";
+
+// Each tool is its own chunk, so a tool page only downloads the code of the tool you open (not all 100+ tools).
+// The tool is still rendered into the page HTML, so search engines and readers see it right away.
+const Loading = () => <p className="text-sm text-zinc-600 dark:text-zinc-400">Loading tool…</p>;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const L = (load: () => Promise<any>, name: string): ComponentType => dynamic(() => load().then((m) => m[name]), { loading: Loading });
 // Map tool id -> component. Later phases add entries; tools missing from the map show a "not built yet" notice.
 export const toolComponents: Record<string, ComponentType> = {
-  "converters:units-converter": UnitsConverter,
-  "converters:currency-converter": CurrencyConverter,
-  "converters:color-converter": ColorConverter,
-  "converters:case-converter": CaseConverter,
-  "converters:number-to-roman-converter": P.NumberRoman,
-  "converters:unix-timestamp-converter": UnixTimestamp,
-  "converters:text-to-binary": P.TextBinary,
-  "converters:text-to-ascii": P.TextAscii,
-  "converters:text-to-decimal": P.TextDecimal,
-  "converters:ascii-to-binary": P.AsciiBinary,
-  "converters:hex-to-binary": P.HexBinary,
-  "converters:hex-to-decimal": P.HexDecimal,
-  "converters:decimal-to-binary": P.DecimalBinary,
-  "converters:octal-to-binary": P.OctalBinary,
-  "converters:octal-to-decimal": P.OctalDecimal,
-  "calculators:loan-calculator": F.Loan,
-  "calculators:mortgage-calculator": F.Mortgage,
-  "calculators:gst-calculator": F.Gst,
-  "calculators:sales-tax-calculator": F.SalesTax,
-  "calculators:margin-calculator": F.Margin,
-  "calculators:paypal-fee-calculator": F.PayPal,
-  "calculators:cagr-calculator": F.Cagr,
-  "calculators:dividend-calculator": F.Dividend,
-  "calculators:equity-calculator": F.Equity,
-  "calculators:discounted-cash-flow-calculator": F.Dcf,
-  "calculators:adsense-revenue-calculator": F.AdSense,
-  "calculators:calculator": Scientific,
-  "calculators:age-calculator": M.Age,
-  "calculators:time-calculator": M.TimeCalc,
-  "calculators:reading-time-calculator": M.ReadingTime,
-  "calculators:bitwise-calculator": M.Bitwise,
-  "text:text-editor": TextEditor,
-  "text:word-pad": WordPad,
-  "text:word-and-character-counter": T.Counter,
-  "text:duplicate-word-checker": T.Duplicates,
-  "text:reverse-text-generator": T.Reverse,
-  "text:sort-text-lines": T.SortLines,
-  "text:remove-lines-containing": T.RemoveLines,
-  "text:break-line-removal": T.BreakLines,
-  "text:text-to-slug": T.Slug,
-  "text:lorem-text-generator": G.Lorem,
-  "text:random-word-generator": G.RandomWords,
-  "text:fancy-font-generator": T.Fancy,
-  "text:text-to-ascii-art": T.AsciiArt,
-  "text:disclaimer-generator": G.Disclaimer,
-  "text:terms-and-conditions-generator": G.Terms,
-  "text:privacy-policy-generator": G.Privacy,
-  "text:language-translator": Translator,
-  "text:text-to-pdf": TextToPdf,
-  "text:text-to-speech": TextToSpeech,
-  "text:speech-to-text": SpeechToText,
-  "image:image-compressor": I.Compressor,
-  "image:image-resizer-enlarger": I.Resizer,
-  "image:image-format-converter": I.FormatConverter,
-  "image:online-photo-editor": PhotoEditor,
-  "image:digital-signature-tool": Signature,
-  "image:color-scheme-generator": ColorScheme,
-  "image:youtube-thumbnail-downloader": I.YouTubeThumbs,
-  "image:image-to-text-ocr": I2.Ocr,
-  "image:url-to-image": I2.UrlToImage,
-  "image:chart-maker": ChartMaker,
-  "image:business-card-maker": BusinessCard,
-  "image:resume-builder": ResumeBuilder,
-  "dev:json-viewer": JsonViewer,
-  "dev:json-to-text": D.JsonText,
-  "dev:json-to-csv": D.JsonCsv,
-  "dev:csv-to-json": D.CsvJson,
-  "dev:xml-to-json": D.XmlJson,
-  "dev:opml-to-json": D.OpmlJson,
-  "dev:html-beautifier": D.HtmlBeautifier,
-  "dev:css-beautifier": D.CssBeautifier,
-  "dev:javascript-beautifier": D.JsBeautifier,
-  "dev:html-minifier": D.HtmlMinifier,
-  "dev:css-minifier": D.CssMinifier,
-  "dev:javascript-minifier": D.JsMinifier,
-  "dev:responsive-website-tester": ResponsiveTester,
-  "dev:seo-audit-tool": SeoAudit,
-  "dev:nameserver-lookup": N.Nameserver,
-  "dev:ip-domain-ip-lookup": N.IpLookup,
-  "dev:domain-age-checker": N.DomainAge,
-  "dev:dummy-placeholder-generator": G2.Placeholder,
-  "dev:fake-unique-name-generator": G2.FakeNames,
-  "dev:fake-address-generator": G2.FakeAddresses,
-  "dev:strong-password-generator": G2.Password,
-  "media:countdown-timer": Countdown,
-  "media:stopwatch": Stopwatch,
-  "media:toss-coin-game": TossCoin,
-  "media:system-information-tool": SystemInfo,
-  "media:system-monitor": SystemMonitor,
-  "media:microphone-test": MicTest,
-  "media:country-code-finder": CountryFinder,
-  "media:screen-recorder": ScreenRecorder,
-  "media:audio-recorder": AudioRecorder,
-  "media:video-to-audio-converter": VideoToAudio,
-  "media:speedtest-checker": SpeedTest,
-  "media:qr-code-generator": QrGenerator,
-  "media:qr-code-decoder": QrDecoder,
-  "media:url-shortener": UrlShortener,
-  "media:bank-ifsc-code-checker": Ifsc,
-  "media:dictaphone": Dictaphone,
-  "media:teleprompter": Teleprompter,
+  "converters:units-converter": L(() => import("./UnitsConverter"), "default"),
+  "converters:currency-converter": L(() => import("./CurrencyConverter"), "default"),
+  "converters:color-converter": L(() => import("./ColorConverter"), "default"),
+  "converters:case-converter": L(() => import("./CaseConverter"), "default"),
+  "converters:number-to-roman-converter": L(() => import("./Pairs"), "NumberRoman"),
+  "converters:unix-timestamp-converter": L(() => import("./UnixTimestamp"), "default"),
+  "converters:text-to-binary": L(() => import("./Pairs"), "TextBinary"),
+  "converters:text-to-ascii": L(() => import("./Pairs"), "TextAscii"),
+  "converters:text-to-decimal": L(() => import("./Pairs"), "TextDecimal"),
+  "converters:ascii-to-binary": L(() => import("./Pairs"), "AsciiBinary"),
+  "converters:hex-to-binary": L(() => import("./Pairs"), "HexBinary"),
+  "converters:hex-to-decimal": L(() => import("./Pairs"), "HexDecimal"),
+  "converters:decimal-to-binary": L(() => import("./Pairs"), "DecimalBinary"),
+  "converters:octal-to-binary": L(() => import("./Pairs"), "OctalBinary"),
+  "converters:octal-to-decimal": L(() => import("./Pairs"), "OctalDecimal"),
+  "calculators:loan-calculator": L(() => import("./Finance"), "Loan"),
+  "calculators:mortgage-calculator": L(() => import("./Finance"), "Mortgage"),
+  "calculators:gst-calculator": L(() => import("./Finance"), "Gst"),
+  "calculators:sales-tax-calculator": L(() => import("./Finance"), "SalesTax"),
+  "calculators:margin-calculator": L(() => import("./Finance"), "Margin"),
+  "calculators:paypal-fee-calculator": L(() => import("./Finance"), "PayPal"),
+  "calculators:cagr-calculator": L(() => import("./Finance"), "Cagr"),
+  "calculators:dividend-calculator": L(() => import("./Finance"), "Dividend"),
+  "calculators:equity-calculator": L(() => import("./Finance"), "Equity"),
+  "calculators:discounted-cash-flow-calculator": L(() => import("./Finance"), "Dcf"),
+  "calculators:adsense-revenue-calculator": L(() => import("./Finance"), "AdSense"),
+  "calculators:calculator": L(() => import("./Scientific"), "default"),
+  "calculators:age-calculator": L(() => import("./Misc"), "Age"),
+  "calculators:time-calculator": L(() => import("./Misc"), "TimeCalc"),
+  "calculators:reading-time-calculator": L(() => import("./Misc"), "ReadingTime"),
+  "calculators:bitwise-calculator": L(() => import("./Misc"), "Bitwise"),
+  "text:text-editor": L(() => import("./Editors"), "TextEditor"),
+  "text:word-pad": L(() => import("./Editors"), "WordPad"),
+  "text:word-and-character-counter": L(() => import("./TextTools"), "Counter"),
+  "text:duplicate-word-checker": L(() => import("./TextTools"), "Duplicates"),
+  "text:reverse-text-generator": L(() => import("./TextTools"), "Reverse"),
+  "text:sort-text-lines": L(() => import("./TextTools"), "SortLines"),
+  "text:remove-lines-containing": L(() => import("./TextTools"), "RemoveLines"),
+  "text:break-line-removal": L(() => import("./TextTools"), "BreakLines"),
+  "text:text-to-slug": L(() => import("./TextTools"), "Slug"),
+  "text:lorem-text-generator": L(() => import("./Generators"), "Lorem"),
+  "text:random-word-generator": L(() => import("./Generators"), "RandomWords"),
+  "text:fancy-font-generator": L(() => import("./TextTools"), "Fancy"),
+  "text:text-to-ascii-art": L(() => import("./TextTools"), "AsciiArt"),
+  "text:disclaimer-generator": L(() => import("./Generators"), "Disclaimer"),
+  "text:terms-and-conditions-generator": L(() => import("./Generators"), "Terms"),
+  "text:privacy-policy-generator": L(() => import("./Generators"), "Privacy"),
+  "text:language-translator": L(() => import("./TranslatorPdf"), "Translator"),
+  "text:text-to-pdf": L(() => import("./TranslatorPdf"), "TextToPdf"),
+  "text:text-to-speech": L(() => import("./Speech"), "TextToSpeech"),
+  "text:speech-to-text": L(() => import("./Speech"), "SpeechToText"),
+  "image:image-compressor": L(() => import("./ImageTools"), "Compressor"),
+  "image:image-resizer-enlarger": L(() => import("./ImageTools"), "Resizer"),
+  "image:image-format-converter": L(() => import("./ImageTools"), "FormatConverter"),
+  "image:online-photo-editor": L(() => import("./PhotoEditor"), "default"),
+  "image:digital-signature-tool": L(() => import("./Signature"), "default"),
+  "image:color-scheme-generator": L(() => import("./ColorScheme"), "default"),
+  "image:youtube-thumbnail-downloader": L(() => import("./ImageTools"), "YouTubeThumbs"),
+  "image:image-to-text-ocr": L(() => import("./ImageTools2"), "Ocr"),
+  "image:url-to-image": L(() => import("./ImageTools2"), "UrlToImage"),
+  "image:chart-maker": L(() => import("./ChartMaker"), "default"),
+  "image:business-card-maker": L(() => import("./BusinessCard"), "default"),
+  "image:resume-builder": L(() => import("./ResumeBuilder"), "default"),
+  "dev:json-viewer": L(() => import("./JsonViewer"), "default"),
+  "dev:json-to-text": L(() => import("./DevTools"), "JsonText"),
+  "dev:json-to-csv": L(() => import("./DevTools"), "JsonCsv"),
+  "dev:csv-to-json": L(() => import("./DevTools"), "CsvJson"),
+  "dev:xml-to-json": L(() => import("./DevTools"), "XmlJson"),
+  "dev:opml-to-json": L(() => import("./DevTools"), "OpmlJson"),
+  "dev:html-beautifier": L(() => import("./DevTools"), "HtmlBeautifier"),
+  "dev:css-beautifier": L(() => import("./DevTools"), "CssBeautifier"),
+  "dev:javascript-beautifier": L(() => import("./DevTools"), "JsBeautifier"),
+  "dev:html-minifier": L(() => import("./DevTools"), "HtmlMinifier"),
+  "dev:css-minifier": L(() => import("./DevTools"), "CssMinifier"),
+  "dev:javascript-minifier": L(() => import("./DevTools"), "JsMinifier"),
+  "dev:responsive-website-tester": L(() => import("./ResponsiveTester"), "default"),
+  "dev:seo-audit-tool": L(() => import("./SeoAudit"), "default"),
+  "dev:nameserver-lookup": L(() => import("./NetTools"), "Nameserver"),
+  "dev:ip-domain-ip-lookup": L(() => import("./NetTools"), "IpLookup"),
+  "dev:domain-age-checker": L(() => import("./NetTools"), "DomainAge"),
+  "dev:dummy-placeholder-generator": L(() => import("./DevGen"), "Placeholder"),
+  "dev:fake-unique-name-generator": L(() => import("./DevGen"), "FakeNames"),
+  "dev:fake-address-generator": L(() => import("./DevGen"), "FakeAddresses"),
+  "dev:strong-password-generator": L(() => import("./DevGen"), "Password"),
+  "media:countdown-timer": L(() => import("./Timers"), "Countdown"),
+  "media:stopwatch": L(() => import("./Timers"), "Stopwatch"),
+  "media:toss-coin-game": L(() => import("./Timers"), "TossCoin"),
+  "media:system-information-tool": L(() => import("./SystemTools"), "SystemInfo"),
+  "media:system-monitor": L(() => import("./SystemTools"), "SystemMonitor"),
+  "media:microphone-test": L(() => import("./SystemTools"), "MicTest"),
+  "media:country-code-finder": L(() => import("./CountryFinder"), "default"),
+  "media:screen-recorder": L(() => import("./Recorders"), "ScreenRecorder"),
+  "media:audio-recorder": L(() => import("./Recorders"), "AudioRecorder"),
+  "media:video-to-audio-converter": L(() => import("./VideoToAudio"), "default"),
+  "media:speedtest-checker": L(() => import("./SpeedTest"), "default"),
+  "media:qr-code-generator": L(() => import("./QrTools"), "QrGenerator"),
+  "media:qr-code-decoder": L(() => import("./QrTools"), "QrDecoder"),
+  "media:url-shortener": L(() => import("./WebServices"), "UrlShortener"),
+  "media:bank-ifsc-code-checker": L(() => import("./WebServices"), "Ifsc"),
+  "media:dictaphone": L(() => import("./Dictaphone"), "default"),
+  "media:teleprompter": L(() => import("./Teleprompter"), "default"),
 };
