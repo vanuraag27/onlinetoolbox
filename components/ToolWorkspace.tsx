@@ -21,7 +21,7 @@ export default function ToolWorkspace({ category, slug }: { category: string; sl
     catch (e) { if ((e as DOMException).name !== "AbortError") toast("Could not share. Copy the address from your browser."); }
   };
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
+    <main className="mx-auto max-w-6xl px-4 py-8">
       <nav aria-label="Breadcrumb" className="text-sm text-zinc-600 dark:text-zinc-400"><Link href="/" className="hover:underline">Home</Link> › <Link href={`/tools/${category}/`} className="hover:underline">{cat.name}</Link> › <span aria-current="page">{tool.name}</span></nav>
       <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -43,6 +43,6 @@ export default function ToolWorkspace({ category, slug }: { category: string; sl
           </div>
         )}
       </div>
-    </div>
+    </main>
   );
 }
