@@ -10,7 +10,7 @@ export default function UnixTimestamp() {
   useEffect(() => { setNow(Date.now()); const i = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(i); }, []);
 
   const n = Number(ts), valid = ts.trim() !== "" && Number.isFinite(n);
-  const ms = Math.abs(n) >= 1e11 ? n : n * 1000; // 11+ digits is treated as milliseconds
+  const ms = Math.abs(n) >= 1e11 ? n : n * 1000; // 12+ digits (100 billion or more) is treated as milliseconds
   const d = new Date(ms), dOk = valid && !Number.isNaN(d.getTime());
   const picked = new Date(dt), pOk = !Number.isNaN(picked.getTime());
   const row = (l: string, v: string) => <div className="flex justify-between gap-4 py-1"><dt className="text-zinc-600 dark:text-zinc-400">{l}</dt><dd className="break-all font-mono">{v}</dd></div>;
