@@ -17,7 +17,7 @@ try {
   const L = [`# ${NAME}`, "", `> Free online tools that run in your browser: ${tools.length} converters, calculators, text, image, developer and media tools. No sign-up is needed, and files and text stay on the user's device.`, "", "## Key pages", `- [Home](${SITE_URL}/): Search and browse every tool`, `- [About](${SITE_URL}/about/): What the site is and its principles`, `- [Contact](${SITE_URL}/contact/): Report a problem or suggest a tool`, `- [Privacy Policy](${SITE_URL}/privacy/): How data is handled`, ""];
   for (const c of cats) { L.push(`## ${c.name}`, `- [All ${c.name}](${SITE_URL}/tools/${c.slug}/): Overview of this category`); tools.filter((t) => t.category === c.slug).forEach((t) => L.push(`- [${t.name}](${SITE_URL}/tools/${c.slug}/${slugify(t.name)}/): ${t.description}`)); L.push(""); }
   try { // guides, if the file can be read
-    const art = [...read("../lib/articles.ts").matchAll(/slug: "([^"]+)", title: "([^"]+)", description: "((?:[^"\\]|\\.)*)"/g)];
+    const art = ["../lib/articles.ts", "../lib/articlesMore.ts"].flatMap((f) => [...read(f).matchAll(/slug: "([^"]+)",\s*title: "([^"]+)",\s*description: "((?:[^"\\]|\\.)*)"/g)]);
     if (art.length) { L.push("## Guides", `- [All guides](${SITE_URL}/guides/): Practical articles that go with the tools`); art.forEach((m) => L.push(`- [${m[2]}](${SITE_URL}/guides/${m[1]}/): ${m[3]}`)); L.push(""); }
   } catch { /* the guides section is optional */ }
   fs.writeFileSync(new URL("../public/llms.txt", import.meta.url), L.join("\n"));
