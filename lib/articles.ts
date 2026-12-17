@@ -1,7 +1,9 @@
+import { ARTICLE_EXTRAS } from "./articleExtras";
+import { MORE_ARTICLES } from "./articlesMore";
 import type { Section } from "./longGuides";
 // Guides that sit alongside the tools. Links use the form [text](/path/). Numbers were calculated with the tools.
 export type Article = { slug: string; title: string; description: string; published: string; intro: string; tools: string[]; sections: Section[] };
-export const ARTICLES: Article[] = [
+const BASE_ARTICLES: Article[] = [
   { slug: "how-to-calculate-gst-with-examples", title: "How to Calculate GST in India: Formulas and Worked Examples", description: "Learn how to add and remove GST, split it into CGST, SGST and IGST, and use India's current 5%, 18% and 40% rates, with simple worked examples.", published: "2026-12-09",
     tools: ["calculators:gst-calculator", "calculators:sales-tax-calculator"],
     intro: "GST is added to most bills in India, and the arithmetic trips people up in one place: working backwards from a price that already includes tax. This guide shows both directions with worked examples. You can check any figure with the [GST Calculator](/tools/calculators/gst-calculator/).",
@@ -116,5 +118,9 @@ export const ARTICLES: Article[] = [
       { title: "Desktop apps are better when", bullets: ["You handle very large files or hundreds of files at once. Browsers have memory limits.", "You need advanced editing, colour management or exact control of the output.", "You work with specialised or professional formats.", "You need a workflow that must run fully offline every time."] },
       { title: "A practical rule", paragraphs: ["Start with a browser tool for quick jobs. If you keep hitting limits, such as slow processing or missing options, move that task to desktop software. After the first visit, the site can also be installed as an app and used offline for the tools that need no outside service."] },
     ] },
+];
+export const ARTICLES: Article[] = [
+  ...BASE_ARTICLES.map((a) => ({ ...a, sections: [...a.sections, ...(ARTICLE_EXTRAS[a.slug] ?? [])] })),
+  ...MORE_ARTICLES,
 ];
 export const articleBySlug = (s: string) => ARTICLES.find((a) => a.slug === s);
