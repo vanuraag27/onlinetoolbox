@@ -3,6 +3,8 @@ import { faqFor, GUIDES, privacyNote, relatedIds } from "@/lib/guides";
 import { LONG } from "@/lib/longGuides";
 import { ARTICLES } from "@/lib/articles";
 import { categories, Tool, tools } from "@/lib/toolsConfig";
+import ExternalLinks from "./ExternalLinks";
+import { TOOL_LINKS } from "@/lib/externalLinks";
 
 // Written help under every tool: what it does, how to use it, common questions, privacy and related tools.
 export default function ToolGuide({ tool }: { tool: Tool }) {
@@ -27,6 +29,7 @@ export default function ToolGuide({ tool }: { tool: Tool }) {
         {faqFor(tool.id).map(([q, a]) => <div key={q} className="mt-4"><h3 className="font-semibold">{q}</h3><p className="!mt-1">{a}</p></div>)}
         <h2>Privacy</h2>
         <p>{privacyNote(tool.id)} Read the full <Link href="/privacy/" className="underline">Privacy Policy</Link>.</p>
+        <ExternalLinks links={TOOL_LINKS[tool.id]} />
         {ARTICLES.some((a) => a.tools.includes(tool.id)) && <><h2>Related guides</h2><ul className="mt-3 list-disc space-y-1 pl-6">{ARTICLES.filter((a) => a.tools.includes(tool.id)).map((a) => <li key={a.slug}><Link href={`/guides/${a.slug}/`} className="underline">{a.title}</Link></li>)}</ul></>}
         <h2>Related tools</h2>
         <ul className="mt-3 flex flex-wrap gap-2">{rel.map((t) => <li key={t.id}><Link href={`/tools/${t.category}/${t.slug}/`} className="btn">{t.name}</Link></li>)}</ul>
