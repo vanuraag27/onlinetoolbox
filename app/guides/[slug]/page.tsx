@@ -7,6 +7,8 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { breadcrumbs } from "@/lib/breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import RichText from "@/components/RichText";
+import ExternalLinks from "@/components/ExternalLinks";
+import { ARTICLE_LINKS } from "@/lib/externalLinks";
 
 type P = { params: { slug: string } };
 const fmt = (d: string) => new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -33,6 +35,7 @@ export default function Article({ params }: P) {
           {s.bullets && <ul className="mt-3 list-disc space-y-1 pl-6">{s.bullets.map((b) => <li key={b}><RichText text={b} /></li>)}</ul>}
         </section>
       ))}
+      <ExternalLinks links={ARTICLE_LINKS[a.slug]} />
       <h2>Try these tools</h2>
       <ul className="mt-3 flex flex-wrap gap-2">{related.map((t) => <li key={t.id}><Link href={`/tools/${t.category}/${t.slug}/`} className="btn">{t.name}</Link></li>)}</ul>
       <h2>More guides</h2>
