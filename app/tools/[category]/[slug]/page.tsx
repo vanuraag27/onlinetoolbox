@@ -6,6 +6,7 @@ import { AD_SLOTS, metaDescription, SITE_PUBLISHED, SITE_URL } from "@/lib/site"
 import JsonLd from "@/components/JsonLd";
 import ToolGuide from "@/components/ToolGuide";
 import AdSlot from "@/components/AdSlot";
+import { SEO_OVERRIDES } from "@/lib/seoOverrides";
 
 const BUILT = new Date().toISOString();
 import ToolWorkspace from "@/components/ToolWorkspace";
@@ -15,8 +16,10 @@ export const generateStaticParams = () => tools.map((t) => ({ category: t.catego
 export function generateMetadata({ params }: P): Metadata {
   const t = getTool(params.category, params.slug);
   if (!t) return {};
-  const description = metaDescription(t.name, t.description, tools.length);
-  return { title: t.name, description, openGraph: { title: `${t.name} | Online Toolbox`, description, type: "website", siteName: "Online Toolbox" } };
+  const o = SEO_OVERRIDES[t.id];
+  const description = o?.description ?? metaDescription(t.name, t.description, tools.length);
+  const title = o?.title ?? t.name;
+  return { title, description, openGraph: { title: `${title} | Online Toolbox`, description, type: "website", siteName: "Online Toolbox" } };
 }
 export default function Page({ params }: P) {
   if (!getTool(params.category, params.slug)) notFound();
