@@ -25,6 +25,10 @@ function Card({ t }: { t: Tool }) {
   );
 }
 
+const POPULAR: [string, string][] = [
+  ["media:teleprompter", "Teleprompter"], ["calculators:equity-calculator", "Equity Calculator"], ["calculators:time-calculator", "Time Calculator"], ["text:break-line-removal", "Remove Line Breaks"],
+  ["dev:json-viewer", "JSON Viewer"], ["text:text-to-speech", "Text to Speech"], ["media:speedtest-checker", "Internet Speed Test"], ["calculators:gst-calculator", "GST Calculator"], ["image:image-resizer-enlarger", "Image Resizer"], ["media:qr-code-decoder", "QR Code Decoder"],
+];
 export default function Home() {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("all");
@@ -58,6 +62,14 @@ export default function Home() {
           <div className="mt-2 flex gap-2 overflow-x-auto pb-1">
             {recentTools.map((t) => <Link key={t.id} href={href(t)} className="btn whitespace-nowrap">{t.name}</Link>)}
           </div>
+        </section>
+      )}
+      {!q.trim() && cat === "all" && (
+        <section className="mt-6">
+          <h2 className="text-sm font-semibold text-zinc-600 dark:text-zinc-400">Popular tools</h2>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {POPULAR.map(([id, label]) => { const t = tools.find((x) => x.id === id); return t ? <li key={id}><Link href={`/tools/${t.category}/${t.slug}/`} className="btn">{label}</Link></li> : null; })}
+          </ul>
         </section>
       )}
       <h2 className="mt-8 text-sm font-semibold text-zinc-600 dark:text-zinc-400">{q.trim() ? `Search results (${results.length})` : cat === "all" ? "All tools" : categories.find((c) => c.slug === cat)?.name}</h2>
