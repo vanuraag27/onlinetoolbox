@@ -6,12 +6,14 @@ import { CATEGORY_INFO } from "@/lib/categoryInfo";
 import { breadcrumbs } from "@/lib/breadcrumbs";
 import { SITE_URL } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
+import { CATEGORY_TITLES } from "@/lib/seoOverrides";
 
 type P = { params: { category: string } };
 export const generateStaticParams = () => categories.map((c) => ({ category: c.slug }));
 export function generateMetadata({ params }: P): Metadata {
   const i = CATEGORY_INFO[params.category], c = categories.find((x) => x.slug === params.category);
-  return i && c ? { title: c.name, description: i.description, openGraph: { title: `${c.name} | Online Toolbox`, description: i.description, type: "website", siteName: "Online Toolbox" } } : {};
+  const title = CATEGORY_TITLES[params.category] ?? c?.name ?? "";
+  return i && c ? { title, description: i.description, openGraph: { title: `${title} | Online Toolbox`, description: i.description, type: "website", siteName: "Online Toolbox" } } : {};
 }
 export default function CategoryPage({ params }: P) {
   const info = CATEGORY_INFO[params.category], cat = categories.find((c) => c.slug === params.category);
