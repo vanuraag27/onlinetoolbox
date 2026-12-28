@@ -1,6 +1,6 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, ChevronRight, Eraser, FileText } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ChevronDown, ChevronRight, Eraser, FileText, FolderOpen } from "lucide-react";
 import { Json, parseJson } from "@/lib/data";
 import { useApp } from "../Providers";
 
@@ -35,14 +35,19 @@ function Node({ k, v, path, depth, t, epoch, all, onCopy }: { k: string; v: Json
 }
 
 export default function JsonViewer() {
-  const [text, setText] = useState(""), [q, setQ] = useState(""), [mode, setMode] = useState({ n: 0, all: true }); const { toast } = useApp();
+  const [text, setText] = useState(""), [q, setQ] = useState(""), [mode, setMode] = useState({ n: 0, all: true }); const { toast } = useApp(); const fileRef = useRef<HTMLInputElement>(null);
+  const openFile = async (f?: File) => {
+    if (!f) return;
+    if (f.size > 10 * 1024 * 1024) { toast("That file is over 10 MB. Try a smaller file."); return; }
+    try { setText(await f.text()); toast(`Opened ${f.name}`); } catch { toast("Could not read that file."); }
+  };
   const res = useMemo(() => (text.trim() ? parseJson(text) : null), [text]), t = q.trim().toLowerCase();
   const copy = async (p: string) => { await navigator.clipboard.writeText(p).catch(() => {}); toast(`Copied ${p}`); };
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <div>
         <div className="mb-1 flex items-center justify-between"><label htmlFor="jv" className="text-sm font-medium">JSON</label>
-          <div className="flex gap-2"><button className="btn" onClick={() => setText(SAMPLE)}><FileText className="h-4 w-4" />Load sample</button><button className="btn" onClick={() => setText("")}><Eraser className="h-4 w-4" />Clear</button></div></div>
+          <div className="flex gap-2"><input ref={fileRef} type="file" accept=".json,.geojson,.txt,application/json,text/plain" className="hidden" aria-label="Choose a JSON file" onChange={(e) => { openFile(e.target.files?.[0]); e.target.value = ""; }} /><button className="btn" onClick={() => fileRef.current?.click()}><FolderOpen className="h-4 w-4" />Open file</button><button className="btn" onClick={() => setText(SAMPLE)}><FileText className="h-4 w-4" />Load sample</button><button className="btn" onClick={() => setText("")}><Eraser className="h-4 w-4" />Clear</button></div></div>
         <textarea id="jv" className="field h-96 font-mono" spellCheck={false} value={text} onChange={(e) => setText(e.target.value)} />
         {res && !res.ok && <p role="alert" className="mt-2 rounded-lg bg-red-50 p-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">Invalid JSON{res.line ? ` at line ${res.line}, column ${res.col}` : ""}: {res.msg}</p>}
         {res?.ok && <p className="mt-2 text-sm text-emerald-700 dark:text-emerald-400">Valid JSON.</p>}
