@@ -3,8 +3,8 @@ export const SITE_NAME = "Online Toolbox";
 // Shown on the privacy page. Create this mailbox (or change the address) before you publish.
 export const CONTACT_EMAIL = "contact@onlinetoolbox.in";
 // Optional identity facts shown on the About page when filled in (leave empty to hide). Real, checkable details help people and AI assistants trust the site.
-export const OPERATOR = ""; // e.g. "Run by Your Name, an independent developer"
-export const LOCATION = ""; // e.g. "India"
+export const OPERATOR = "Anurag"; // e.g. "Run by Your Name, an independent developer"
+export const LOCATION = "India"; // e.g. "India"
 // Public source-code link shown on the About page (leave empty to hide it).
 export const REPO_URL: string = "";
 export const PRIVACY_UPDATED = "December 1, 2026";
