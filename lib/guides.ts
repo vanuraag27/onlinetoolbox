@@ -139,16 +139,17 @@ export const LIMITS: Record<string, string> = {
   "media:video-to-audio-converter": "Large videos may be refused on phones because they need a lot of memory.",
 };
 
-export const LOCAL_NOTE = "This tool runs in your browser. What you type, paste or upload is processed on your device and is not sent to our servers.";
+export const LOCAL_NOTE = "This tool runs in your browser, and what you enter stays on your device.";
 // The privacy paragraph: tools that talk to an outside service explain it; storage-only notes are added to the standard sentence.
 export function privacyNote(id: string): string {
   const o = OUTSIDE[id]; if (!o) return LOCAL_NOTE;
   return o.startsWith("Your ") ? `${LOCAL_NOTE} ${o}` : o;
 }
-// Questions and answers for a tool: its own, plus two that every visitor asks.
+// Questions and answers for a tool: its own, plus a phone question only where the tool has a real limit to explain
+// (the same generic answer on every page would just repeat text).
 export function faqFor(id: string): [string, string][] {
-  const g = GUIDES[id]; const lim = LIMITS[id] ? ` ${LIMITS[id]}` : "";
-  return [g[2], ["Is this tool free?", "Yes. Online Toolbox is free to use and needs no account or sign-up."], ["Does it work on my phone?", `Yes. It works in a current browser on phones, tablets and computers.${lim}`]];
+  const g = GUIDES[id];
+  return LIMITS[id] ? [g[2], ["Does it work on my phone?", `Yes, in a current browser. ${LIMITS[id]}`]] : [g[2]];
 }
 // The next few tools in the same category, wrapping around, so every guide links to related pages.
 export function relatedIds(id: string, all: { id: string; category: string }[], n = 4): string[] {
