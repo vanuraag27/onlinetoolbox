@@ -8,7 +8,7 @@ import { ADSENSE_CLIENT, SAME_AS, SITE_NAME, SITE_PUBLISHED, SITE_URL } from "@/
 import JsonLd from "@/components/JsonLd";
 import { tools } from "@/lib/toolsConfig";
 
-const DESCRIPTION = `Free online tools that run in your browser: ${tools.length} converters, calculators, text, image, developer and media tools. No sign-up, and your files stay on your device.`;
+const DESCRIPTION = `Free online tools that run in your browser: ${tools.length} converters, calculators, text, image, developer and media tools. No sign-up, and most tools keep your files on your device.`;
 const BUILT = new Date().toISOString(); // moves forward with every deploy, so the page reports when it was last updated
 const SCHEMA = { "@context": "https://schema.org", "@graph": [
   { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: SITE_NAME, description: DESCRIPTION, inLanguage: "en", datePublished: SITE_PUBLISHED, dateModified: BUILT, publisher: { "@id": `${SITE_URL}/#organization` } },
