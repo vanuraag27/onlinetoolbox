@@ -7,6 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import ToolGuide from "@/components/ToolGuide";
 import AdSlot from "@/components/AdSlot";
 import { SEO_OVERRIDES } from "@/lib/seoOverrides";
+import { LOCAL_NOTE, privacyNote } from "@/lib/guides";
 
 const BUILT = new Date().toISOString();
 import ToolWorkspace from "@/components/ToolWorkspace";
@@ -17,9 +18,11 @@ export function generateMetadata({ params }: P): Metadata {
   const t = getTool(params.category, params.slug);
   if (!t) return {};
   const o = SEO_OVERRIDES[t.id];
-  const description = o?.description ?? metaDescription(t.name, t.description, tools.length);
+  // Only tools that keep input on the device may say so in the search snippet.
+  const local = privacyNote(t.id).startsWith(LOCAL_NOTE);
+  const description = o?.description ?? metaDescription(t.name, t.description, tools.length, local);
   const title = o?.title ?? t.name;
-  return { title, description, openGraph: { title: `${title} | Online Toolbox`, description, type: "website", siteName: "Online Toolbox" } };
+  return { title, description, openGraph: { title: `${title} | Online Toolbox`, description, type: "website", siteName: "Online Toolbox", images: ["/opengraph-image.png"] } };
 }
 export default function Page({ params }: P) {
   if (!getTool(params.category, params.slug)) notFound();
