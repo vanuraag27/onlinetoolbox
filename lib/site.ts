@@ -12,8 +12,8 @@ export const SITE_PUBLISHED = "2026-11-29";
 // Official profiles for this brand (used in structured data). Add your social media pages here.
 export const SAME_AS: string[] = ["https://onlinetoolbox.in"];
 // A meta description of about 140 to 160 characters, built from the tool's own one-line description.
-export function metaDescription(name: string, d: string, count: number): string {
-  const parts = [d, `Free ${name} that runs in your browser.`, "No sign-up needed, and your files and text stay on your device.", `Part of Online Toolbox, ${count} free online tools.`];
+export function metaDescription(name: string, d: string, count: number, local: boolean): string {
+  const parts = [d, `Free ${name} that runs in your browser.`, local ? "No sign-up needed, and your files and text stay on your device." : "No sign-up needed.", `Part of Online Toolbox, ${count} free online tools.`];
   let s = parts[0]; for (const p of parts.slice(1)) { if (s.length >= 140) break; s += " " + p; }
   if (s.length <= 160) return s;
   const cut = s.slice(0, 157); return cut.slice(0, cut.lastIndexOf(" ")) + "…";
