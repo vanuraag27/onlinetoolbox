@@ -13,3 +13,6 @@
 }
 html { -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Let long unbroken strings (addresses, binary, hashes) wrap instead of widening the page on small phones. */
+main p, main li, main dd { overflow-wrap: anywhere; }
